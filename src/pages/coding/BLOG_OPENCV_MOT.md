@@ -1,7 +1,7 @@
 ---
 title: 只用 OpenCV 做多目标跟踪：从 CSRT 到 ID 生命周期
 layout: '@/layouts/Post'
-date: 2026-10-26
+date: 2026-10-25
 tags:
   - OpenCV
   - 多目标跟踪
