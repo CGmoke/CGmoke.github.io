@@ -2,7 +2,8 @@
 .vscode/
 .idea/
 .DS_Store
-
+.Trash-0/
+.workbuddy/
 # Dependencies
 node_modules/
 
@@ -16,3 +17,4 @@ yarn-error.log*
 
 *.sh
 pnpm-lock.yaml
+

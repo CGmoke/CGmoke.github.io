@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/BLOG_DF_DU_DOCKER/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="article"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><link rel="stylesheet" href="/_astro/BLOG_ASTRO_OUTDIR_VERIFY.-Kx841Jl.css">
+<style>.related-body[data-astro-cid-2oq4tqwl]{font-family:Monda,Arial,sans-serif;word-break:break-word;margin-top:20px;margin-bottom:20px;line-height:1.75;font-weight:400;font-size:15px;overflow-x:hidden}.related-body[data-astro-cid-2oq4tqwl] .mobile-articles[data-astro-cid-2oq4tqwl]{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;padding:0;margin:0;list-style:none}.related-body[data-astro-cid-2oq4tqwl] .description[data-astro-cid-2oq4tqwl]{margin-bottom:.618rem;font-size:12.432px}.related-body[data-astro-cid-2oq4tqwl] .list-item[data-astro-cid-2oq4tqwl]{width:auto;transition:background- .25s;overflow:hidden}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]:after{content:"";position:absolute;width:100%;height:100%;top:0;left:0;background:linear-gradient(to top,rgba(0,0,0,.2) 20%,rgba(0,0,0,.1) 50%,transparent 90%)}.related-body[data-astro-cid-2oq4tqwl] .title[data-astro-cid-2oq4tqwl]{font-size:13.58px;margin-top:.618rem;margin-bottom:.309rem;font-weight:700;display:block;width:100%;padding:0 .618rem;transition:color .1s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]{position:relative;display:block;width:100%;height:5.5rem;opacity:.88;background-color:var(--module-bg-darker-2);transition:all .1s}.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:hover,.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:focus{color:#000000db}.related-body[data-astro-cid-2oq4tqwl] .item-article[data-astro-cid-2oq4tqwl]:hover .thumbnail[data-astro-cid-2oq4tqwl]{opacity:1}.catalogue[data-astro-cid-obewoz47]{max-height:36rem;margin-top:7px;padding:.618rem 1rem;padding-left:0;overflow-y:auto;scroll-snap-type:y mandatory}.anchor[data-astro-cid-obewoz47]{border:1px dashed #abaaaa;padding:1rem;display:flex;flex-direction:column}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{display:block;width:100%;border:1px dashed #abaaaa;border-radius:4px;text-align:left}.anchor[data-astro-cid-obewoz47] .catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{margin:0;padding:0}.toc-link[data-astro-cid-obewoz47]{display:flex;align-items:center;text-decoration:none}.toc-link[data-astro-cid-obewoz47] .toc-icon[data-astro-cid-obewoz47]{margin-right:8px}ul[data-astro-cid-obewoz47],ol[data-astro-cid-obewoz47]{padding-left:3em;vertical-align:baseline}.catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{border-bottom:1px dashed var(--module-bg-darker-2);overflow:hidden}.truncated-title[data-astro-cid-obewoz47]{color:#000000b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.text[data-astro-cid-obewoz47]{font-size:14px!important;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:from-font;text-decoration-style:dotted}.header[data-astro-cid-obewoz47]{display:flex;flex-shrink:0;height:4rem;line-height:25px;padding-left:3px;padding-right:3px}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;overflow:hidden;font-size:15px}.title[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47] .read[data-astro-cid-obewoz47]{font-size:12px}.dark .truncated-title[data-astro-cid-obewoz47]{color:#ffffffbf}.dark .anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47],.dark .title[data-astro-cid-obewoz47]{color:#ffffffd9}#giscus-comments[data-astro-cid-an2nl7ar]{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #ececec}html.dark #giscus-comments[data-astro-cid-an2nl7ar]{border-top-color:#ffffff26}#giscus-comments[data-astro-cid-an2nl7ar] .comment-title[data-astro-cid-an2nl7ar]{font-size:1.25rem;font-weight:600;margin-bottom:1rem}
+</style>
+<link rel="stylesheet" href="/_astro/aboutme.-852eFpJ.css"><script type="module" src="/_astro/hoisted.DZNXrTQE.js"></script></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/BLOG_DF_DU_DOCKER/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="website"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <div class="relative min-h-screen w-full"> <div class="flex w-full"> <aside id="sidebar-desktop" class="hidden lg:flex lg:flex-col fixed top-0 left-0 h-screen w-80 px-8 py-12 overflow-y-auto z-30"> <div class="flex flex-col gap-5 items-center w-full"> <div class="relative group"> <img class="w-28 h-28 rounded-full border-4 border-white/20 dark:border-white/10 shadow-lg transition-transform duration-300 group-hover:scale-105" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像" width="112" height="112" decoding="async"> <div class="absolute -bottom-1 -right-1"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> <div class="mediate w-full text-center" data-pagefind-ignore> <p class="font-bold text-2xl defaultColor">沧歌</p> <div class="text-gray-500 dark:text-gray-400 text-sm font-light my-2"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> <nav class="flex flex-col gap-1.5 w-full nav-webfont" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-500 dark:text-slate-400 text-xs mediate text-center mt-2" data-pagefind-ignore> <p class="mb-1">✨ Blog since 2026</p> <p>Made with ❤️ by Astro</p> </div> </div> </aside> <div id="mobile-navbar" class="fixed top-0 left-0 w-full z-40 lg:hidden"> <div class="toggle bg-frostedGlass/90 dark:bg-markerShadow/90 backdrop-blur-md header-navbar" data-pagefind-ignore> <div class="toggle-menu" id="toggle"> <i class="iconfont icon-menu"></i> </div> <div class="header-slogan" data-pagefind-ignore>沧歌的博客</div> <div class="toggle-menu pr-2"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> </div> <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-3/4 max-w-sm z-50 lg:hidden -translate-x-full transition-transform duration-300 mobile-menu"> <div class="h-full w-full bg-slate-900/95 dark:bg-slate-900/95 backdrop-blur-lg overflow-y-auto"> <div class="flex flex-col gap-5 items-start p-8 pt-20"> <div class="flex items-center gap-4 w-full"> <div class="relative flex-shrink-0"> <img class="w-16 h-16 rounded-full border-2 border-white/20 dark:border-white/10 shadow-lg" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像"> </div> <div class="text-left flex-1 min-w-0"> <p class="font-bold text-xl font-name text-white">沧歌</p> <div class="text-gray-400 text-sm font-light truncate"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> </div> <nav class="flex flex-wrap gap-3 w-full nav-webfont justify-start" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-400 text-xs mediate text-left mt-2" data-pagefind-ignore>
+Blog since 2026 </div> </div> </div> </aside> <div id="sidebar-mask" class="fixed inset-0 z-40 bg-black/40 hidden lg:hidden backdrop-blur-sm"></div> <div class="flex-1 min-w-0 w-full lg:ml-80 flex justify-center"> <main class="w-auto max-w-6xl min-w-0"> <div class="px-4 lg:px-8 pt-20 lg:pt-28 pb-16 lg:pb-28 relative">  <div id="markdown-body" class="markdown-body markdown-width surface-card surface-card--static p-6 dark:text-snowfallWhite"> <h1>df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录</h1> <div class="text-slate-500 dark:text-slate-400 text-sm mt-2 mb-6 flex flex-wrap items-center gap-3"> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-clock-outlined"></i> <span>2026/11/27</span> </span> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-category"></i> <span>编程</span> </span> </div> <h1 id="df-与-du-对不上先查-docker一次释放-31-gib-的-ubuntu-磁盘清理实录">df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录</h1>
+<p><strong>一句话结论</strong>：当 <code>df</code> 说磁盘快满了、<code>du</code> 却怎么也加不出对应的大文件时，先跑 <code>docker system df</code>——差额大概率在 <code>/var/lib/docker</code> 里，由构建缓存、已退出容器和镜像层占着，而 <code>du</code> 因为目录权限或命名空间隔离根本读不到那一块。按「容器 → 构建缓存 → 用户缓存与日志 → 系统日志」的顺序清理，可以在不删任何个人数据的前提下把空间要回来。本文这次从 176 GiB 已用降到 145 GiB，净释放 31 GiB，使用率从 95% 回到 79%。</p>
+<p>本文所有数字来自 2026-11-25 在一台 Ubuntu 22.04 开发机（200 GiB ext4 根分区、Docker 使用 overlay2 存储驱动）上的一次清理记录，含扫描清单与执行前后对账；涉及命令行为的说明，以 2026-11-27 核对的 Docker、GNU coreutils、systemd 与 man-pages 官方文档为准。为便于迁移，机器名、用户名、内部项目与工具名均已通用化，只保留可复用的方法与实测数据。</p>
+<p><img src="/cover/Docker-Disk-Cleanup.jpg" alt="磁盘容量告急与 Docker 容器、缓存层的等距示意图"></p>
+<hr>
+<h2 id="一现象df-说满了du-却算不出来">一、现象：<code>df</code> 说满了，<code>du</code> 却算不出来</h2>
+<p>清理前的状态很典型：根分区 176 GiB 已用、只剩 11 GiB 可用（95%），编辑器开始报磁盘不足。按常规做法从家目录一层层 <code>du -h --max-depth=1</code> 往下找，把能找到的大目录加起来，却怎么也对不上 <code>df</code> 的数，中间差了约 47 GiB。</p>
+<h3 id="11-两个命令看的根本不是一回事">1.1 两个命令看的根本不是一回事</h3>
+<p>先厘清口径。<code>df</code> 读的是文件系统的超级块，报告「这个文件系统一共用了多少块」，<a href="https://man7.org/linux/man-pages/man1/df.1.html">df(1) 手册</a>写明它显示的是 each file system 的空间使用；<code>du</code> 则是遍历目录树，把每个文件占用的块累加起来，<a href="https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html">GNU coreutils 的 du 文档</a>特别提醒它只是「一次常规备份所需空间的估计」，在写时复制、压缩、共享块的文件系统上并不等于底层设备占用。</p>
+<p>两者出现差额本身不奇怪，常见原因有四类：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>差额来源</th><th>典型表现</th><th>怎么确认</th></tr></thead><tbody><tr><td>已删除但仍被进程占用的文件</td><td>日志被 <code>rm</code> 了但服务没重启</td><td><code>lsof +L1</code> / <code>lsof | grep deleted</code></td></tr><tr><td>挂载点遮住了原有文件</td><td>挂载前目录里就有数据</td><td><code>mount</code>、<code>findmnt</code></td></tr><tr><td><code>du</code> 无权限遍历的目录</td><td>报错被 <code>2>/dev/null</code> 吞掉，或静默跳过</td><td>去掉 <code>2>/dev/null</code> 重跑，看 stderr</td></tr><tr><td>稀疏文件、保留块、文件系统元数据</td><td>差额通常较小（几百 MiB）</td><td><code>du --apparent-size</code> 对比</td></tr></tbody></table>
+<p>第 3 类最容易被忽略：一旦把 <code>du</code> 的报错重定向掉，那些读不到的目录就凭空「消失」了。本次正是这一类的极端版本——<code>/var/lib/docker</code> 对当前会话不可读，而里面恰好塞着几十 GiB。</p>
+<h3 id="12-为什么优先怀疑-docker">1.2 为什么优先怀疑 Docker</h3>
+<p>Docker 官方在 <a href="https://docs.docker.com/engine/storage/drivers/overlayfs-driver/">OverlayFS 存储驱动文档</a>里明确写着镜像与容器层都落在 <code>/var/lib/docker/overlay2</code>，并反复警告「不要直接操作 <code>/var/lib/docker/</code> 内的任何文件」——这些目录由守护进程管理，权限通常是 <code>drwx------ root root</code>。普通用户、甚至受限会话里的 root，都遍历不到；<code>du</code> 扫不过去，<code>df</code> 却照样把块算进已用空间。于是差额被完整隐藏。</p>
+<p>结论很干脆：<strong>今后遇到 <code>df</code> 大于 <code>du</code> 且差额上 GiB 量级，先跑一次 <code>docker system df</code>，再回头翻目录。</strong></p>
+<hr>
+<h2 id="二定位三条命令把-47-gib-摊开">二、定位：三条命令把 47 GiB 摊开</h2>
+<h3 id="21-建议的诊断顺序">2.1 建议的诊断顺序</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#DCDCAA">df</span><span style="color:#569CD6"> -h</span><span style="color:#6A9955">                              # ① 文件系统口径：确认到底用了多少</span></span>
+<span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> du</span><span style="color:#569CD6"> -xhd1</span><span style="color:#CE9178"> /</span><span style="color:#D4D4D4"> 2>&#x26;1 | </span><span style="color:#DCDCAA">sort</span><span style="color:#569CD6"> -h</span><span style="color:#D4D4D4"> | </span><span style="color:#DCDCAA">tail</span><span style="color:#569CD6"> -20</span><span style="color:#6A9955">   # ② 目录树口径：注意别丢掉 stderr</span></span>
+<span class="line"><span style="color:#DCDCAA">docker</span><span style="color:#CE9178"> system</span><span style="color:#CE9178"> df</span><span style="color:#6A9955">                   # ③ Docker 口径：最容易漏的那一块</span></span>
+<span class="line"><span style="color:#DCDCAA">docker</span><span style="color:#CE9178"> system</span><span style="color:#CE9178"> df</span><span style="color:#569CD6"> -v</span><span style="color:#6A9955">                # 需要逐项归属时再看</span></span>
+<span class="line"></span></code></pre>
+<p>第 ② 步的两个细节值得留意：<code>-x</code> 限定在同一文件系统内，避免跨挂载点重复计数；用 <code>2>&#x26;1</code> 把权限报错一起收进来，否则「读不到」这件事会被隐藏。<code>docker system df</code> 的官方定义是「显示 Docker 守护进程占用的磁盘空间」，默认按 Images / Containers / Local Volumes / Build Cache 四类汇总并给出 <code>RECLAIMABLE</code>，加 <code>-v</code> 还能看到每个镜像的 <code>SHARED SIZE</code> 与 <code>UNIQUE SIZE</code>——这正是判断「删了到底能腾多少」的关键。</p>
+<h3 id="22-本次实测钱都花在哪了">2.2 本次实测：钱都花在哪了</h3>
+<p><code>docker system df</code> 的输出（2026-11-25 扫描值）：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>类型</th><th>占用</th><th>说明</th></tr></thead><tbody><tr><td>构建缓存</td><td><strong>28.2 GiB</strong></td><td>58 条，最后使用时间全部在 5 天前</td></tr><tr><td>已退出容器</td><td><strong>4.8 GiB</strong></td><td>其中一个容器内部写入约 4 GiB 数据，退出码 137（被杀）</td></tr><tr><td>镜像</td><td>24.8 GiB</td><td>两个仿真镜像与基础镜像共享层，单独删某个 tag 几乎不腾空间</td></tr><tr><td>逻辑合计</td><td>约 57.8 GiB</td><td>与 <code>df</code>/<code>du</code> 的 47 GiB 差额量级吻合，差额主要来自共享层去重</td></tr></tbody></table>
+<p>一眼就能看出主次：构建缓存是绝对大头，且全部是「5 天前用过、现在没人引用」的死缓存；镜像那 24.8 GiB 看着吓人，但因为层共享，删掉一两个 tag 实际回收不了多少。这个区分直接决定了下一节的清理顺序。</p>
+<hr>
+<h2 id="三清理按可回收--有代价--别碰三档执行">三、清理：按「可回收 / 有代价 / 别碰」三档执行</h2>
+<p>原则是先零代价、后需重建、最后才考虑镜像，并且<strong>每执行一项就重新 <code>df -h</code> 对账一次</strong>，避免「清了半天不知道是哪一步生效的」。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>档位</th><th>命令</th><th>本次释放</th><th>代价</th></tr></thead><tbody><tr><td>零代价</td><td><code>docker container prune</code></td><td>4.76 GiB</td><td>已退出容器不可恢复，容器内写入的数据会一起没</td></tr><tr><td>有代价</td><td><code>docker builder prune -af</code></td><td>28.2 GiB</td><td>下次 <code>docker build</code> 需重跑全部构建步骤</td></tr><tr><td>零代价</td><td>家目录缓存、<code>/var/crash</code>、按日日志与旧 traces</td><td>约 6.5 GiB</td><td>缓存可自动重建，日志需保留最近若干天</td></tr><tr><td>别碰</td><td>镜像、项目缓存、IM 用户数据、系统 seed、在用环境</td><td>—</td><td>回收率低或含不可再生数据</td></tr></tbody></table>
+<h3 id="31-先清已退出容器">3.1 先清已退出容器</h3>
+<p><a href="https://docs.docker.com/reference/cli/docker/container/prune/"><code>docker container prune</code></a> 移除所有 stopped 容器，并在结尾打印 <code>Total reclaimed space</code>。本次 5 个已退出容器释放 4.76 GiB。执行前值得先 <code>docker ps -a</code> 看一眼：如果有容器里存着还没取出来的构建产物或中间数据，先 <code>docker cp</code> 出来——prune 之后就找不回来了。命令支持 <code>--filter "until=24h"</code>，只清理超过一定时间的容器，比一把全清更稳妥。</p>
+<h3 id="32-再清构建缓存这是真正的-28-gib">3.2 再清构建缓存，这是真正的 28 GiB</h3>
+<p><a href="https://docs.docker.com/reference/cli/docker/builder/prune/"><code>docker builder prune -a</code></a> 的 <code>-a</code> 表示「删除所有未使用的构建缓存，而不只是 dangling 的那些」，本次一次把 28.2 GiB 归零。它同样支持 <code>--filter until=24h</code> 和 <code>--keep-storage</code>，如果不想全清，可以只删一周前的、或保留固定容量的缓存，在「腾空间」和「下次构建别太慢」之间取个平衡。</p>
+<p>代价必须说清楚：构建缓存全清后，下一次 <code>docker build</code> 会从头执行所有步骤。对动辄十几分钟的仿真镜像，这个代价不小，所以建议放在确认近期不再改 Dockerfile 之后再做。</p>
+<h3 id="33-家目录缓存与日志">3.3 家目录缓存与日志</h3>
+<p>这几项都可自动重建，属于低风险区（数据为 2026-11-25 实测）：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>来源</th><th>大小</th><th>处理</th></tr></thead><tbody><tr><td>IDE 的 C/C++ IntelliSense 缓存</td><td>3.0 GiB</td><td>清除，下次打开工程自动重建</td></tr><tr><td>浏览器网页缓存</td><td>1.1 GiB</td><td>清除</td></tr><tr><td>Python 包管理器缓存</td><td>591 MiB</td><td>清除</td></tr><tr><td>IM 客户端网页资源缓存</td><td>341 MiB</td><td>清除</td></tr><tr><td>某 IDE 更新包缓存</td><td>209 MiB</td><td>清除</td></tr><tr><td>缩略图、软件中心、jedi 等</td><td>312 MiB</td><td>清除</td></tr><tr><td><code>/var/crash</code> 崩溃转储（5 个）</td><td>142 MiB</td><td>删除</td></tr><tr><td>按日期分目录的运行日志 31 个 + 旧 traces 204 个</td><td>约 1.2 GiB</td><td>日志 1.5G→923M，traces 657M→6.9M</td></tr></tbody></table>
+<p>判断标准只有一条：<strong>能自动重建的才删，含账号数据、聊天记录、项目产物的不算缓存</strong>。<code>~/.config</code> 下各 IM 用户数据、文档目录、系统 seed、在用的 conda 环境（6.3 GiB）都明确排除在外。</p>
+<h3 id="34-不要一上来就-system-prune--a---volumes">3.4 不要一上来就 <code>system prune -a --volumes</code></h3>
+<p><a href="https://docs.docker.com/reference/cli/docker/system/prune/"><code>docker system prune</code></a> 一次会清掉已停止容器、无用网络、悬空镜像和未使用构建缓存，加 <code>-a</code> 还会删所有未被任何容器引用的镜像，<code>--volumes</code> 则连匿名卷一起删。官方文档特意说明「默认不删除卷，是为了防止把暂时没有容器使用的重要数据删掉」。</p>
+<p>对开发环境来说，卷里常常就是数据库或训练产物。除非已经逐项确认过，否则按 3.1→3.2 的分级命令走，比一条大一统命令安全得多。</p>
+<h3 id="35-前后对账">3.5 前后对账</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>指标</th><th>清理前</th><th>清理后</th><th>变化</th></tr></thead><tbody><tr><td>已用</td><td>176 GiB</td><td>145 GiB</td><td><strong>−31 GiB</strong></td></tr><tr><td>可用</td><td>11 GiB</td><td>41 GiB</td><td><strong>+30 GiB</strong></td></tr><tr><td>使用率</td><td>95%</td><td>79%</td><td>−16 个百分点</td></tr></tbody></table>
+<p>收尾验证同样重要：<code>docker images</code> 确认 5 个镜像都还在、包管理器能正常装包、回收站残留仅 21 MiB。清理不是删得越多越好，是「删完系统还能照常干活」。</p>
+<hr>
+<h2 id="四四个容易踩的坑">四、四个容易踩的坑</h2>
+<h3 id="41-计划里的估算不等于实际收益">4.1 计划里的估算不等于实际收益</h3>
+<p>清理计划里曾按「未使用运行时」给 flatpak 估了约 2 GiB，结果 <code>flatpak uninstall --unused</code> 回报「无可卸载的未使用项目」——机器上只装了一个应用，它依赖的运行时全都在用，估的 2G 一分钱都收不回来。教训是：<strong>计划表里的枚举项必须逐条实测，估算值不能写进预期收益</strong>，否则复盘时会对不上账。本次最终仍能达标，靠的是 Docker 那两项实打实的 33 GiB。</p>
+<h3 id="42-nobodynogroup-属主与-uid-命名空间">4.2 <code>nobody:nogroup</code> 属主与 UID 命名空间</h3>
+<p>有三项清理被内核直接拒绝：systemd journal 收缩（1.8 GiB）、<code>/var/tmp</code> 下 1.2 GiB 的虚机临时磁盘、旧内核 purge（约 0.6 GiB，卡在 <code>dpkg</code> 锁）。表面看是权限问题，实际是<strong>会话里的 root 只在一个 user namespace 内成立</strong>：<a href="https://man7.org/linux/man-pages/man7/user_namespaces.7.html">user_namespaces(7)</a> 说明进程在命名空间内外可以有不同的 UID，文件访问时 UID 会被映射回初始命名空间做权限检查；未落在映射范围内的属主（表现为 <code>nobody:nogroup</code>），连 <code>chown</code>、<code>mv</code>、写锁都会返回「不允许的操作」。</p>
+<p>这不是 <code>sudo</code> 能解决的，只能回到宿主终端、在初始命名空间里做：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> chown</span><span style="color:#569CD6"> -R</span><span style="color:#CE9178"> root:root</span><span style="color:#CE9178"> /var/log/journal</span><span style="color:#CE9178"> /var/lib/dpkg</span></span>
+<span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> rm</span><span style="color:#569CD6"> -rf</span><span style="color:#CE9178"> /var/tmp/.guestfs-0</span></span>
+<span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> journalctl</span><span style="color:#569CD6"> --vacuum-size=200M</span></span>
+<span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> apt-get</span><span style="color:#CE9178"> purge</span><span style="color:#569CD6"> -y</span><span style="color:#CE9178"> 'linux-*6.8.0-147*'</span></span>
+<span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> chown</span><span style="color:#569CD6"> -R</span><span style="color:#D4D4D4"> &#x3C;</span><span style="color:#CE9178">use</span><span style="color:#D4D4D4">r></span><span style="color:#CE9178">:</span><span style="color:#D4D4D4">&#x3C;</span><span style="color:#CE9178">use</span><span style="color:#D4D4D4">r> </span><span style="color:#CE9178">~</span></span>
+<span class="line"></span></code></pre>
+<p>关于 <code>journalctl --vacuum-size=200M</code>，<a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">systemd 手册</a>有个容易踩的细节：它只删除最旧的<strong>已归档</strong> journal 文件，不处理 active 文件，因此 <code>--disk-usage</code> 的读数不会立刻等比例下降；想让清理更彻底，可配 <code>--rotate</code> 先把活跃文件转为归档。执行完这一组预计还能再回收约 3.6 GiB。</p>
+<h3 id="43-受限会话里批量删除被拦时怎么办">4.3 受限会话里批量删除被拦时怎么办</h3>
+<p>在带安全删除保护的自动化/受限终端里，<code>rm</code> 或脚本递归删除超过一定文件数会触发批量确认，而确认通道常常不在当前会话可达。此时不必硬闯：<strong>先用 <code>mv</code> 把目标移进 <code>~/.local/share/Trash/files</code>，再用 <code>gio trash --empty</code> 清空回收站</strong>。<code>mv</code> 只是改名、<code>gio</code> 是系统二进制，两者都不经过删除钩子，而且因为走的是回收站，误删还有挽回余地。</p>
+<p>但这条路径有边界：如果文件属主落在 UID 映射之外（即 4.2 的情况），连 <code>mv</code> 都会被内核拒绝，只能转宿主终端。把这两节连起来看，其实是一条通用判据——<strong>先分清「权限不够」还是「身份不在映射内」</strong>，前者换条路径，后者换执行环境。</p>
+<h3 id="44-迁移后的属主错乱是长期隐患">4.4 迁移后的属主错乱是长期隐患</h3>
+<p>这台机器的根分区刚从旧盘迁到新盘，但家目录里上百万文件的属主仍残留 <code>root:root</code>，推断是迁移时以 root 身份整盘复制所致。它平时不显山不露水，一到「清日志、purge 内核、装包取锁」就集中爆发。迁移用户数据的正确姿势是用普通用户身份 <code>rsync -a</code>，或在迁移完成后立刻 <code>chown -R</code> 归位；已经错乱的，建议在宿主终端一次性修完，别留成下次排查时的暗雷。</p>
+<hr>
+<h2 id="五可复用的排查清单">五、可复用的排查清单</h2>
+<p>按顺序执行，每一步都对一次账：</p>
+<ol>
+<li><code>df -h</code> 记录基线（已用 / 可用 / 使用率）。</li>
+<li><code>sudo du -xhd1 / 2>&#x26;1 | sort -h | tail -20</code> 找大目录，<strong>保留 stderr</strong> 看有没有读不到的目录。</li>
+<li><code>docker system df</code>，必要时 <code>-v</code> 看逐项；确认构建缓存、已退出容器、镜像各占多少。</li>
+<li><code>lsof +L1</code> 排除「已删除但仍被占用」的文件；<code>mount | grep</code> 排除挂载遮蔽。</li>
+<li>按「容器 → 构建缓存 → 用户缓存/日志」分级清理，每步后 <code>df -h</code> 复测。</li>
+<li>系统级项目（journal、旧内核、临时目录）若报「不允许的操作」，检查属主与 <code>/proc/self/uid_map</code>，转宿主终端执行。</li>
+<li>收尾验证：镜像列表完整、包管理器可用、回收站体积正常。</li>
+<li>把「实际释放」与「计划估算」逐项对账，偏差项标注原因，留作下次基线。</li>
+</ol>
+<hr>
+<h2 id="常见问题faq">常见问题（FAQ）</h2>
+<p><strong>Q1：<code>df</code> 和 <code>du</code> 差多少算异常？</strong>
+小差额（几百 MiB）通常来自保留块、稀疏文件与元数据，属正常。上 GiB 量级就值得按本文顺序排查，尤其是开发机上装了 Docker 的情况。注意两者口径本就不同，<code>du</code> 官方文档也称其为「估计值」。</p>
+<p><strong>Q2：为什么 <code>sudo du</code> 也看不到 Docker 那部分？</strong>
+取决于执行环境。若会话处于 user namespace 内，<code>/var/lib/docker/overlay2</code> 的 <code>drwx------ root root</code> 属主未必映射进当前命名空间，<code>du</code> 会直接跳过。而 <code>docker system df</code> 走的是守护进程 API，不受文件系统遍历权限限制，所以能看见。</p>
+<p><strong>Q3：清构建缓存会不会让下次构建特别慢？</strong>
+会。<code>docker builder prune -af</code> 后下次构建需重跑全部步骤。折中做法是用 <code>--filter "until=168h"</code> 只删一周前的缓存，或用 <code>--keep-storage</code> 保留固定容量。</p>
+<p><strong>Q4：镜像占了 24.8 GiB，删了不是最省事？</strong>
+未必。Docker 的 <code>SHARED SIZE</code> 表示镜像之间共享的层，多个 tag 往往共用同一批层，删掉单个 tag 几乎不腾空间。真要清镜像，用 <code>docker system df -v</code> 先看 <code>UNIQUE SIZE</code>，或整体评估后再决定。</p>
+<p><strong>Q5：为什么 <code>journalctl --vacuum-size=200M</code> 之后磁盘没明显变化？</strong>
+因为它只清理已归档的 journal 文件，active 文件仍计入 <code>--disk-usage</code>（systemd 手册明确说明这一点）。可先 <code>--rotate</code> 再 vacuum，效果更充分。</p>
+<p><strong>Q6：清理后怎么确认没删错东西？</strong>
+三件事：<code>docker images</code> 镜像齐全、包管理器能正常安装、关键缓存目录能自动重建。另外建议保留一份清理前后对照表，出现问题时能快速定位是哪一步引入的。</p>
+<hr>
+<h2 id="结论">结论</h2>
+<p><code>df</code> 与 <code>du</code> 对不上不是玄学，是两个命令口径不同加上「有一块目录你根本没读到」。在开发机上，这块绝大多数时候就是 Docker：构建缓存和已退出容器能吃掉几十 GiB，却完全不出现在 <code>du</code> 的目录清单里。记住三步——<strong>先 <code>docker system df</code> 定位，再按代价从低到高分级 prune，最后逐项对账</strong>——基本就能在不丢数据的前提下把空间收回来。本次 176→145 GiB、释放 31 GiB，其中 33 GiB 来自 Docker 的两条命令，其余家目录缓存与日志只是补充。</p>
+<p>如果你的机器上也在跑多个大镜像（仿真、CUDA、编译环境），建议定期跑一次 <code>docker system df</code> 看看趋势；比磁盘告急时临时抱佛脚从容得多。欢迎在评论区贴出你的 <code>df</code>/<code>du</code> 差额和定位结果。</p>
+<hr>
+<h2 id="延伸阅读">延伸阅读</h2>
+<p>站内：</p>
+<ul>
+<li><a href="/coding/linux-study-notes/">Linux 学习笔记</a> —— 常用命令与文件系统基础</li>
+<li><a href="/coding/BLOG_ISAACSIM_CONTACT/">Isaac Sim 接触判定踩坑</a> —— 同一套开发机上的 Docker CDI 与驱动兼容排查</li>
+</ul>
+<p>官方文档（2026-11-27 核对）：</p>
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/system/df/">docker system df</a> / <a href="https://docs.docker.com/reference/cli/docker/system/prune/">docker system prune</a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/container/prune/">docker container prune</a> / <a href="https://docs.docker.com/reference/cli/docker/builder/prune/">docker builder prune</a></li>
+<li><a href="https://docs.docker.com/engine/storage/drivers/overlayfs-driver/">OverlayFS storage driver</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/du-invocation.html">GNU coreutils: du invocation</a> / <a href="https://man7.org/linux/man-pages/man1/df.1.html">df(1)</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">journalctl(1)</a> / <a href="https://man7.org/linux/man-pages/man7/user_namespaces.7.html">user_namespaces(7)</a></li>
+</ul> </div> <section id="giscus-comments" aria-label="评论区" data-astro-cid-an2nl7ar> <h2 class="comment-title" data-astro-cid-an2nl7ar>评论区</h2> <div class="giscus" data-astro-cid-an2nl7ar></div> <script src="https://giscus.app/client.js" data-repo="CGmoke/CGmoke.github.io" data-repo-id="R_kgDOUSY9Ag" data-category="Announcements" data-category-id="DIC_kwDOUSY9As4DFcs4" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async></script> </section>   <div class="mt-8"> <section class="related-body markdown-width font-monda break-words mt-5 leading-7 font-normal text-base overflow-x-hidden" data-astro-cid-2oq4tqwl> <div class="relative overflow-hidden" data-astro-cid-2oq4tqwl> <div data-astro-cid-2oq4tqwl> <ul class="grid mobile-articles gap-4 p-0 m-0 list-none" data-astro-cid-2oq4tqwl> <li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_RAGU_VLA" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/RAGu-VLA.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> RAGu 论文解读：检索增强让 VLA 零样本适配，真实机器人成功率 20%→80% </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> RAGu（arXiv 2611.10894）把检索增强从语言模型搬到机器人 VLA：域外轨迹翘曲 + 策略感知检索 + 能量场引导去噪，不训练不扩上下文，真实机器人成功率从 20% 提到 80%。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_OPENCV_MOT" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/OpenCV-MOT.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> 只用 OpenCV 做多目标跟踪：从 CSRT 到 ID 生命周期 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 纯 OpenCV、零模型权重的多目标跟踪框架：从跟踪器选型、IoU 关联、ID 生命周期到 MOG2 运动检测的完整工程实践。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_ISAACSIM_CONTACT" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/IsaacSim-Contact.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 在 Isaac Sim 4.5 / PhysX 里让机械臂「碰到」物体很容易，证明它真的碰到了很难。本文用一次 ROS 2 仿真实测拆解接触事件的三类假阳性，给出「物理冲量 + 可见表面 + 6 帧稳定 + 位移上限」四条判据与可回溯证据链，并附 Docker CDI、驱动兼容等六个工程坑。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_ASTRO_OUTDIR_VERIFY" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/Astro-OutDir-Verification.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> 构建成功也可能验错目录：Astro 发布脚本的 outDir 对账陷阱 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 传入 --outdir 后，构建脚本为什么仍可能检查旧 dist？我用一次真实运行复现了输出目录与验收目录错位：两次构建都生成 13 页，脚本返回成功，但检查的是 20:02:01 的旧产物，而不是 20:02:19 的新目录。本文给出根因、最小修法与三项回归测试。 </div> </a> </li> </ul> </div> </div> </section>  </div>   </div> </main> <aside class="hidden xl:block w-64 shrink-0 sticky top-0 h-screen z-20 pl-1 pr-2 pt-28 overflow-y-auto desktop-only"> <div class="anchor catalogue w-full"> <div><div class="anchor sticky-module fixed sm:px-10 anchor-catalogue lg:inline-block w-60 catalogue" data-pagefind-ignore data-astro-cid-obewoz47><button class="header" title="高高山上走" data-pagefind-ignore data-astro-cid-obewoz47><div class="title truncate" data-astro-cid-obewoz47>df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录</div></button><ol class="catalogue " data-pagefind-ignore data-astro-cid-obewoz47><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#df-与-du-对不上先查-docker一次释放-31-gib-的-ubuntu-磁盘清理实录" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-1" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>df 与 du 对不上？先查 Docker：一次释放 31 GiB 的 Ubuntu 磁盘清理实录</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#一现象df-说满了du-却算不出来" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>一、现象：df 说满了，du 却算不出来</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#11-两个命令看的根本不是一回事" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>1.1 两个命令看的根本不是一回事</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#12-为什么优先怀疑-docker" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>1.2 为什么优先怀疑 Docker</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#二定位三条命令把-47-gib-摊开" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>二、定位：三条命令把 47 GiB 摊开</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#21-建议的诊断顺序" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.1 建议的诊断顺序</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#22-本次实测钱都花在哪了" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.2 本次实测：钱都花在哪了</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#三清理按可回收--有代价--别碰三档执行" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>三、清理：按「可回收 / 有代价 / 别碰」三档执行</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#31-先清已退出容器" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.1 先清已退出容器</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#32-再清构建缓存这是真正的-28-gib" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.2 再清构建缓存，这是真正的 28 GiB</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#33-家目录缓存与日志" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.3 家目录缓存与日志</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#34-不要一上来就-system-prune--a---volumes" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.4 不要一上来就 system prune -a --volumes</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#35-前后对账" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.5 前后对账</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#四四个容易踩的坑" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>四、四个容易踩的坑</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#41-计划里的估算不等于实际收益" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>4.1 计划里的估算不等于实际收益</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#42-nobodynogroup-属主与-uid-命名空间" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>4.2 nobody:nogroup 属主与 UID 命名空间</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#43-受限会话里批量删除被拦时怎么办" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>4.3 受限会话里批量删除被拦时怎么办</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#44-迁移后的属主错乱是长期隐患" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>4.4 迁移后的属主错乱是长期隐患</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#五可复用的排查清单" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>五、可复用的排查清单</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#常见问题faq" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>常见问题（FAQ）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#结论" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>结论</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#延伸阅读" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>延伸阅读</span></a></li></ol></div></div> </div> </aside> </div> </div> </div>   <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>    <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>

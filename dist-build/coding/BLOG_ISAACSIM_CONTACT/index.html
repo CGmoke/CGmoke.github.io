@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/BLOG_ISAACSIM_CONTACT/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="article"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><link rel="stylesheet" href="/_astro/BLOG_ASTRO_OUTDIR_VERIFY.-Kx841Jl.css">
+<style>.related-body[data-astro-cid-2oq4tqwl]{font-family:Monda,Arial,sans-serif;word-break:break-word;margin-top:20px;margin-bottom:20px;line-height:1.75;font-weight:400;font-size:15px;overflow-x:hidden}.related-body[data-astro-cid-2oq4tqwl] .mobile-articles[data-astro-cid-2oq4tqwl]{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;padding:0;margin:0;list-style:none}.related-body[data-astro-cid-2oq4tqwl] .description[data-astro-cid-2oq4tqwl]{margin-bottom:.618rem;font-size:12.432px}.related-body[data-astro-cid-2oq4tqwl] .list-item[data-astro-cid-2oq4tqwl]{width:auto;transition:background- .25s;overflow:hidden}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]:after{content:"";position:absolute;width:100%;height:100%;top:0;left:0;background:linear-gradient(to top,rgba(0,0,0,.2) 20%,rgba(0,0,0,.1) 50%,transparent 90%)}.related-body[data-astro-cid-2oq4tqwl] .title[data-astro-cid-2oq4tqwl]{font-size:13.58px;margin-top:.618rem;margin-bottom:.309rem;font-weight:700;display:block;width:100%;padding:0 .618rem;transition:color .1s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]{position:relative;display:block;width:100%;height:5.5rem;opacity:.88;background-color:var(--module-bg-darker-2);transition:all .1s}.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:hover,.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:focus{color:#000000db}.related-body[data-astro-cid-2oq4tqwl] .item-article[data-astro-cid-2oq4tqwl]:hover .thumbnail[data-astro-cid-2oq4tqwl]{opacity:1}.catalogue[data-astro-cid-obewoz47]{max-height:36rem;margin-top:7px;padding:.618rem 1rem;padding-left:0;overflow-y:auto;scroll-snap-type:y mandatory}.anchor[data-astro-cid-obewoz47]{border:1px dashed #abaaaa;padding:1rem;display:flex;flex-direction:column}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{display:block;width:100%;border:1px dashed #abaaaa;border-radius:4px;text-align:left}.anchor[data-astro-cid-obewoz47] .catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{margin:0;padding:0}.toc-link[data-astro-cid-obewoz47]{display:flex;align-items:center;text-decoration:none}.toc-link[data-astro-cid-obewoz47] .toc-icon[data-astro-cid-obewoz47]{margin-right:8px}ul[data-astro-cid-obewoz47],ol[data-astro-cid-obewoz47]{padding-left:3em;vertical-align:baseline}.catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{border-bottom:1px dashed var(--module-bg-darker-2);overflow:hidden}.truncated-title[data-astro-cid-obewoz47]{color:#000000b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.text[data-astro-cid-obewoz47]{font-size:14px!important;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:from-font;text-decoration-style:dotted}.header[data-astro-cid-obewoz47]{display:flex;flex-shrink:0;height:4rem;line-height:25px;padding-left:3px;padding-right:3px}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;overflow:hidden;font-size:15px}.title[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47] .read[data-astro-cid-obewoz47]{font-size:12px}.dark .truncated-title[data-astro-cid-obewoz47]{color:#ffffffbf}.dark .anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47],.dark .title[data-astro-cid-obewoz47]{color:#ffffffd9}#giscus-comments[data-astro-cid-an2nl7ar]{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #ececec}html.dark #giscus-comments[data-astro-cid-an2nl7ar]{border-top-color:#ffffff26}#giscus-comments[data-astro-cid-an2nl7ar] .comment-title[data-astro-cid-an2nl7ar]{font-size:1.25rem;font-weight:600;margin-bottom:1rem}
+</style>
+<link rel="stylesheet" href="/_astro/aboutme.-852eFpJ.css"><script type="module" src="/_astro/hoisted.DZNXrTQE.js"></script></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/BLOG_ISAACSIM_CONTACT/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="website"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <div class="relative min-h-screen w-full"> <div class="flex w-full"> <aside id="sidebar-desktop" class="hidden lg:flex lg:flex-col fixed top-0 left-0 h-screen w-80 px-8 py-12 overflow-y-auto z-30"> <div class="flex flex-col gap-5 items-center w-full"> <div class="relative group"> <img class="w-28 h-28 rounded-full border-4 border-white/20 dark:border-white/10 shadow-lg transition-transform duration-300 group-hover:scale-105" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像" width="112" height="112" decoding="async"> <div class="absolute -bottom-1 -right-1"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> <div class="mediate w-full text-center" data-pagefind-ignore> <p class="font-bold text-2xl defaultColor">沧歌</p> <div class="text-gray-500 dark:text-gray-400 text-sm font-light my-2"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> <nav class="flex flex-col gap-1.5 w-full nav-webfont" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-500 dark:text-slate-400 text-xs mediate text-center mt-2" data-pagefind-ignore> <p class="mb-1">✨ Blog since 2026</p> <p>Made with ❤️ by Astro</p> </div> </div> </aside> <div id="mobile-navbar" class="fixed top-0 left-0 w-full z-40 lg:hidden"> <div class="toggle bg-frostedGlass/90 dark:bg-markerShadow/90 backdrop-blur-md header-navbar" data-pagefind-ignore> <div class="toggle-menu" id="toggle"> <i class="iconfont icon-menu"></i> </div> <div class="header-slogan" data-pagefind-ignore>沧歌的博客</div> <div class="toggle-menu pr-2"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> </div> <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-3/4 max-w-sm z-50 lg:hidden -translate-x-full transition-transform duration-300 mobile-menu"> <div class="h-full w-full bg-slate-900/95 dark:bg-slate-900/95 backdrop-blur-lg overflow-y-auto"> <div class="flex flex-col gap-5 items-start p-8 pt-20"> <div class="flex items-center gap-4 w-full"> <div class="relative flex-shrink-0"> <img class="w-16 h-16 rounded-full border-2 border-white/20 dark:border-white/10 shadow-lg" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像"> </div> <div class="text-left flex-1 min-w-0"> <p class="font-bold text-xl font-name text-white">沧歌</p> <div class="text-gray-400 text-sm font-light truncate"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> </div> <nav class="flex flex-wrap gap-3 w-full nav-webfont justify-start" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-400 text-xs mediate text-left mt-2" data-pagefind-ignore>
+Blog since 2026 </div> </div> </div> </aside> <div id="sidebar-mask" class="fixed inset-0 z-40 bg-black/40 hidden lg:hidden backdrop-blur-sm"></div> <div class="flex-1 min-w-0 w-full lg:ml-80 flex justify-center"> <main class="w-auto max-w-6xl min-w-0"> <div class="px-4 lg:px-8 pt-20 lg:pt-28 pb-16 lg:pb-28 relative">  <div id="markdown-body" class="markdown-body markdown-width surface-card surface-card--static p-6 dark:text-snowfallWhite"> <h1>Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」</h1> <div class="text-slate-500 dark:text-slate-400 text-sm mt-2 mb-6 flex flex-wrap items-center gap-3"> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-clock-outlined"></i> <span>2026/11/24</span> </span> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-category"></i> <span>编程</span> </span> </div> <h1 id="isaac-sim-接触判定踩坑为什么有接触事件不等于真的碰到了">Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」</h1>
+<p><strong>一句话结论</strong>：在 Isaac Sim 4.5 + PhysX 里，「收到接触事件」几乎不能当作「碰到了」的判据——物理引擎在表面仍有正间隙时就会报带冲量的接触，蹭到碰撞外壳也会报，把物体顶飞同样报。可靠的做法是四条一起卡：<strong>带冲量且分离距离 ≤ 0 + 接触点落在可见网格 + 连续 6 帧稳定 + 被碰物体位移上限</strong>，再把每一帧的实测关节值与位姿落成可回查的证据文件。</p>
+<p>本文基于 11 月中下旬一次 ROS 2 + Isaac Sim 4.5 机械臂触碰任务的实测记录（Ubuntu 22.04 / ROS 2 Humble / Isaac Sim 4.5 / CPU PhysX 60 Hz 定步长），三件形状差异明显的物体在同一会话里连续触碰，整轮 151.0 秒、三例全部通过严判据。文中所有数字来自该次运行的结构化日志（2026-11-24），为便于迁移，不涉及任何具体任务输入或作答文件。</p>
+<p><img src="/cover/IsaacSim-Contact.jpg" alt="机械臂夹爪在物理仿真网格上触碰立方体，接触点带高亮环与数据标注"></p>
+<hr>
+<h2 id="一问题三类假碰到">一、问题：三类「假碰到」</h2>
+<p>难点从来不是「让机械臂动起来」。让仿真里的夹爪走到物体附近，一个增量 IK 加几条路点就够了。难的是让结果经得起追问：它真的碰到了，而不是擦过去、也不是把物体顶飞了。</p>
+<h3 id="11-正间隙的假阳性">1.1 正间隙的假阳性</h3>
+<p>PhysX 的接触报告基于碰撞几何生成的接触对与冲量求解，在分离距离仍为正、表面还没真正压上时，就可能产生带冲量的接触事件。若判据写成「有接触事件即成功」，仿真里几乎必然「成功」，但物理上只是擦到了容差边界。参考 <a href="https://docs.omniverse.nvidia.com/physx/latest/">NVIDIA Omniverse PhysX 文档的接触报告章节</a> 与 <a href="https://docs.isaacsim.omniverse.nvidia.com/4.5.0/index.html">Isaac Sim 4.5 官方教程</a> 对接触传感器行为的说明。</p>
+<p>这一点最容易被忽略，因为它不会报错、不会崩溃，日志里干干净净全是 <code>contact</code>。改到「分离距离 ≤ 0」之后重跑三例全过，说明之前不是动作不行，而是<strong>验收标准没定死</strong>。</p>
+<h3 id="12-蹭到碰撞外壳">1.2 蹭到碰撞外壳</h3>
+<p>简化碰撞体（凸包、包围盒）通常比可见网格大一圈。夹指蹭到碰撞外壳、接触点却根本不在物体可见表面上，事件照样报。如果下游要根据接触点计算位姿，这个位姿对应的是简化几何，不是你看到的那个物体。</p>
+<h3 id="13-把物体顶飞">1.3 把物体顶飞</h3>
+<p>接触确实发生了，但接触后果是把物体推走。这在需要读「接触瞬间物体位姿」的场景里是致命的：读到的已经是位移之后的值，而位移量本身可能比测量精度大一个量级。</p>
+<p>三类假阳性可以归成一句话：<strong>只管「有没有事件」，不管「接触质量」和「接触后果」</strong>。本轮三例在严判据下的分离距离为 −0.340 / −0.498 / −0.002 mm，全部非正；物体最大位移 0.15–1.61 mm，都在阈值内（来源：本次运行 <code>contact-*.json</code>，2026-11-24）。</p>
+<hr>
+<h2 id="二前置先让仿真本身可信">二、前置：先让仿真本身可信</h2>
+<p>判据再讲究，环境不对也是白搭。下面是这轮把仿真跑通时踩到、且值得单独记下来的四个坑，都与环境有关，与具体任务无关。</p>
+<h3 id="21-abi-契约跑-isaac-sim-的进程必须能-import-到-humble-的-rclpy">2.1 ABI 契约：跑 Isaac Sim 的进程必须能 import 到 Humble 的 rclpy</h3>
+<p>「必须用 22.04 + Humble」这条约束，约束的不是桌面系统，而是一个 ABI 契约：Isaac Sim 4.5 自带 Python 3.10，ROS 2 Bridge 的预编译库是针对 Humble 的 <code>rclpy</code> / <code>rmw</code> 在 22.04 上编译出来的。推论很直接——<strong>宿主系统版本无关，跑 Isaac Sim 的那个进程必须能 <code>import rclpy</code> 到 Humble</strong>。所以最省事的路线是以官方 NGC 镜像为底座、内部再装 Humble，而不是在裸机上手工调 Python 与 <code>rmw</code> 版本。背景见 <a href="https://docs.ros.org/en/humble/index.html">ROS 2 Humble 文档</a> 与 <a href="https://docs.isaacsim.omniverse.nvidia.com/4.5.0/ros2_tutorials/index.html">Isaac Sim ROS 2 Bridge 教程</a>。</p>
+<p>顺带两个实测细节：官方镜像<strong>没有编译工具链</strong>（无 <code>make</code> / <code>gcc</code>），任何 <code>ament_cmake</code> 包都会直接配置失败，Dockerfile 要补 <code>build-essential cmake pkg-config</code>；<code>.ov-cache</code> / <code>.ov-data</code> 挂成卷之后，Kit 着色器冷启动能从约 4 分钟压到几十秒。</p>
+<h3 id="22-docker-29-的-gpu-穿透cdi-规格要显式生成">2.2 Docker 29 的 GPU 穿透：CDI 规格要显式生成</h3>
+<p><code>docker run --gpus all</code> 在 Docker 29 上走 CDI 设备发现，而 <code>nvidia-ctk runtime configure</code> 只注册 runtime、<strong>不生成 CDI 规格</strong>，于是报 <code>no known GPU vendor from CDI</code>。修法是一条命令：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#DCDCAA">sudo</span><span style="color:#CE9178"> nvidia-ctk</span><span style="color:#CE9178"> cdi</span><span style="color:#CE9178"> generate</span><span style="color:#569CD6"> --output=/etc/cdi/nvidia.yaml</span></span>
+<span class="line"></span></code></pre>
+<p>生成后容器内可见 <code>/dev/nvidia0</code> 等设备节点，<code>nvidia-smi</code> 正常输出显卡信息。这个坑的迷惑性在于：驱动、toolkit、runtime 三项看起来全绿，唯独设备进不去。参见 <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html">NVIDIA Container Toolkit 的 CDI 支持说明</a>。</p>
+<h3 id="23-驱动-595x-会崩在-librtxscenedbpluginso">2.3 驱动 595.x 会崩在 librtx.scenedb.plugin.so</h3>
+<p>驱动 595.99.02 下，官方入口与 Python API 两条路径都段错误，崩点固定在 <code>librtx.scenedb.plugin.so</code>；Vulkan 枚举正常，强制 NVIDIA ICD、<code>activeGpu=0</code>、关 multiGpu / DLSS 全部无效。降到 <strong>580.178.04</strong> 后 <code>Isaac Sim Full Streaming App is loaded</code>，<code>rclpy</code> 挂载成功。Isaac Sim 4.5 的可用驱动窗口是 535–580，595.x 不在验证矩阵内。这类「版本超了反而不能用」的问题，靠读日志里的崩溃插件名比靠猜快得多。</p>
+<h3 id="24-官方-omnigraph-挂载失败--现场搭最小图">2.4 官方 OmniGraph 挂载失败 → 现场搭最小图</h3>
+<p>把官方 8 张 ROS 2 桥接图 reference 进场景、重连 12 条 <code>targetPrim</code>（全部成功、0 未解析）之后，<strong>一帧数据都不发</strong>；把图根改判成 ActionGraph 也无效——官方图的激活依赖其创作上下文，逆向成本过高。可用方案是用 <code>og.Controller</code> 现场搭一张最小图：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>OnPlaybackTick → ROS2PublishClock / ROS2PublishJointState / ArticulationController</span></span>
+<span class="line"><span>                 ↑ ROS2Context 供 context</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>25 秒实测：<code>/clock</code> 183 条、<code>/joint_states</code> 182 条，仿真 26.08 s ≈ 1:1 实时。两个必踩坑：建图前必须 <code>mgr.set_extension_enabled_immediate("isaacsim.ros2.bridge", True)</code>，否则报 <code>unrecognized type 'isaacsim.ros2.bridge.ROS2Context'</code>；且顺序是<strong>先 open_stage，再启用扩展</strong>。节点类型名与建图接口见 <a href="https://docs.isaacsim.omniverse.nvidia.com/4.5.0/ros2_tutorials/index.html">Isaac Sim ROS 2 Bridge API 参考</a>。</p>
+<hr>
+<h2 id="三双判据把假阳性挤掉">三、双判据：把假阳性挤掉</h2>
+<p>方案不复杂，四条同时成立才算一次有效接触。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>判据</th><th>具体内容</th><th>主要挡住</th></tr></thead><tbody><tr><td>物理</td><td>带冲量（模 > 1e-6）且分离距离 ≤ 0 的接触</td><td>正间隙假阳性、传感器噪声</td></tr><tr><td>几何</td><td>接触点落在目标可见网格（<code>visible_surface=touch</code>）</td><td>蹭到碰撞外壳</td></tr><tr><td>时间</td><td>连续 6 个仿真步成立才记录；丢失 6 步才微调，最多 4 次</td><td>单帧噪声、偶发漏判</td></tr><tr><td>后果</td><td>合指类位移 ≤ 2 mm，垂直下压放宽到 6 mm；非目标碰撞即中止</td><td>把物体顶飞、误碰别的东西</td></tr></tbody></table>
+<h3 id="31-物理侧与几何侧">3.1 物理侧与几何侧</h3>
+<p>同一次判定里，同一根夹指要同时对目标满足「带冲量的非正分离接触」和「夹指落在可见网格上」。只满足第一条，可能是贴着外壳蹭过去；只满足第二条，可能只是视觉上的靠近。两条一起用，中间那块假阳性就被挤掉了。</p>
+<h3 id="32-为什么必须加时间窗">3.2 为什么必须加时间窗</h3>
+<p>仿真接触报告有噪声，单帧真值既会误触发也会漏判。这里的做法是：连续 6 个仿真步都成立才记录；首次满足时先<strong>保持当前指令</strong>，不急着推进；连着 6 步没等到有效接触，才沿原方向微调——合指每次 0.003 rad、下探每次 0.25 mm，最多 4 次。</p>
+<p>时间窗的代价是多等十几帧，收益是把「一次偶然的接触事件」和「稳定的接触状态」区分开。对 60 Hz 定步长来说，6 帧只有 0.1 秒，几乎不影响整轮耗时。</p>
+<h3 id="33-位移上限判据要管后果">3.3 位移上限：判据要管「后果」</h3>
+<p>这是最容易被漏掉的一条。合指类动作给物体位移上限 2 mm，垂直下压是有意轻碰、放宽到 6 mm；中途出现任何非目标碰撞，直接中止本轮。一条管接触质量，一条管接触后果，缺一条就等于给自己留了一个「看起来成功」的口子。</p>
+<hr>
+<h2 id="四按形态选姿态一套参数为什么打不了天下">四、按形态选姿态：一套参数为什么打不了天下</h2>
+<p>三件物体的形状差太多，用同一套动作参数，乐观情况也只能过两例。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>物体形态</th><th>生效策略</th><th>手法</th><th>原因</th></tr></thead><tbody><tr><td>规则立方体（平面侧面）</td><td><code>cube_side</code></td><td>合拢方向对准一条侧面法线，从侧向贴上去</td><td>平面易贴合，侧向合指接触稳定</td></tr><tr><td>侧脸近乎垂直的立体玩具</td><td><code>dinosaur_press</code></td><td>腕部垂直下压，全程不合指</td><td>侧向合指会沿闭合圆弧把物体横扫走</td></tr><tr><td>形状不规整的软质物体</td><td><code>soft_toy_press</code>，够不着再退到斜贴边缘</td><td>优先垂直下压，留回退路径</td><td>轮廓不确定，需要备用策略</td></tr></tbody></table>
+<p>第二个案例最能说明问题：贴侧面合指时，指尖沿闭合圆弧横着扫过去，物体被推着走，位移实测 <strong>2.14 mm</strong>，超过 2 mm 的保护阈值，按「推倒」处理；改成腕部垂直下压后，位移落在支撑方向上，实测 <strong>0.823 mm</strong> 就够产生接触（来源：本次运行策略日志，2026-11-24）。</p>
+<p>这里纠正了一个很常见的旧观念：<strong>动作一样，效果不一定一样</strong>。位移方向完全取决于接触几何，不是参数调得够细就能绕过。日志里逐例标注实际生效的 <code>strategy=</code>，谁用了哪一手一目了然，比事后复盘靠猜强得多。</p>
+<hr>
+<h2 id="五从指令值到实测值控制侧的三个细节">五、从指令值到实测值：控制侧的三个细节</h2>
+<h3 id="51-起点用实测关节位姿不用指令值">5.1 起点用实测关节位姿，不用指令值</h3>
+<p>规划用 <code>scipy.optimize.least_squares</code> 做增量 IK 求十关节解，按 smoothstep 采样成 18 个路点，限位与速度在规划阶段就校验掉（接口见 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">SciPy least_squares 文档</a>）。关键选择是：<strong>起点取当前实测关节位姿，而不是上一条指令的目标值</strong>。</p>
+<p>仿真里指令和到位之间总有偏差。从指令值出发规划，等于假装自己已经在想去的地方，误差会累积，越到后面越离谱。用实测值起步，每一轮规划都从真实状态重新算，误差不跨轮传递。</p>
+<h3 id="52-等实测到位才允许合指">5.2 等实测到位，才允许合指</h3>
+<p>路点逐条下发、等实测到位再发下一条；合指有个硬前置条件：手腕位置与速度连续 4 个仿真步稳定，合指期间腕部目标冻结。</p>
+<p>这条限制不是多余的。腕还在走就合指，指尖位姿跟规划对不上，接触点会落在一个谁也没算过的位置。真要命的是，它还常常「成功」——PhysX 确实报告了接触，只是碰的地方不对。这类错误不会触发任何异常，只能靠前置条件挡住。</p>
+<h3 id="53-碰完不归位但把脱离变成硬条件">5.3 碰完不归位，但把「脱离」变成硬条件</h3>
+<p>连续触碰省掉两次场景重载，动作也更接近真实作业。做法是不归位：沿当前腕姿竖直抬起最多 8 cm，直到连续 4 帧不再碰到当前物体，再以同一组实测关节位姿为起点规划下一件——先竖着抬到悬停高度，再横向对齐。</p>
+<p>前提是真的脱离了。带着上一件物体去够下一件，日志里会表现为非目标接触，事后很难分清是谁的问题。宁可多等两帧，也别留一个来路不明的结果。</p>
+<hr>
+<h2 id="六证据链让每一行结果都能回查到具体帧">六、证据链：让每一行结果都能回查到具体帧</h2>
+<p>物理仿真的结果是一次性的，只留一行最终 JSON，等于把过程丢了。这轮每次运行落三类结构化产物：</p>
+<ul>
+<li><code>run.json</code>：整轮 outcome、策略、耗时、写入行数与退出状态；</li>
+<li><code>contact-&#x3C;case>.json</code>：接触瞬间的十关节实测值、base / hand / toy 三方位姿、接触刚体对与间隙；</li>
+<li><code>events.jsonl</code>：事件流，记录每一帧发生了什么。</li>
+</ul>
+<p>另有一份索引把结果行与快照对上号，<code>manifest.json</code> 记字节数与 SHA-256。这么做的理由很实在：若有人质疑某一行结果，可以直接翻到同一时刻的十关节实测值；反过来，从快照里的三方位姿也能反算出结果里的两组位姿。这叫<strong>可复核</strong>，不是「请相信我」。</p>
+<p>本轮实测：三例结果的关节值与接触快照逐值一致，偏差 0.0 rad；由快照三方位姿反算出的位姿与结果文件相差不到 2e-15 m。整轮 151.0 秒、<code>exit=ok</code>、<code>written_rows=3</code>、<code>misses=[]</code>（来源：本次运行结构化日志，2026-11-24）。</p>
+<h3 id="判据要与被测对象解耦">判据要与被测对象解耦</h3>
+<p>一个更普适的收获：三个环节都用第三方判据，而不是让实现自证——几何环节用包围盒净空做保守估计，运动学环节用另起进程的 TF2 做独立复核，接触环节用可见三角面加连续稳定帧。判据和实现走两条不同的路，才挡得住「自己判自己及格」。</p>
+<p>有两个反例值得记下来：</p>
+<ul>
+<li><strong>「校验通过」和「结果正确」是两回事</strong>。曾经为了过净空检查去改某个关节角，检查是过了，结果却与参考位姿差了 1.245 rad。校验标准一旦被当成优化目标，就会被绕过。</li>
+<li><strong>包围盒重叠不等于网格相交</strong>。包围盒净空只是保守几何估计，给定的参考姿态本身就把夹爪探到地面以下约 5.6 cm；真拿它去否决播放，结果与参考就对不上了。所以这类估计只记录、不阻断。</li>
+</ul>
+<hr>
+<h2 id="七六个坑一句话清单">七、六个坑，一句话清单</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>#</th><th>现象</th><th>根因 / 处置</th></tr></thead><tbody><tr><td>1</td><td>明明没压实却报接触</td><td>PhysX 正间隙也报带冲量事件 → 判据加「分离距离 ≤ 0」</td></tr><tr><td>2</td><td>报了接触但位置不对</td><td>蹭到简化碰撞外壳 → 加「接触点落在可见网格」</td></tr><tr><td>3</td><td>单帧结果忽有忽无</td><td>接触报告有噪声 → 连续 6 帧稳定 + 丢失 6 帧才微调</td></tr><tr><td>4</td><td>物体被推走还算成功</td><td>判据没管后果 → 位移上限 2 mm / 6 mm，非目标碰撞即停</td></tr><tr><td>5</td><td><code>--gpus all</code> 报 <code>no known GPU vendor from CDI</code></td><td>Docker 29 走 CDI，<code>runtime configure</code> 不生成规格 → <code>nvidia-ctk cdi generate</code></td></tr><tr><td>6</td><td>官方桥接图挂上去一帧不发</td><td>图的激活依赖创作上下文 → <code>og.Controller</code> 现场搭最小图，先开 stage 再启用扩展</td></tr></tbody></table>
+<hr>
+<h2 id="八faq">八、FAQ</h2>
+<p><strong>Q1：单帧接触为什么不够？</strong>
+仿真接触报告带噪声，单帧真值既会误触发也会漏判。本轮用「连续 6 帧成立才记录、连续 6 帧丢失才微调」，在 60 Hz 下只多花 0.1 秒，换来的是把偶发事件和稳定接触状态分开。</p>
+<p><strong>Q2：「分离距离 ≤ 0」会不会太严，导致真接触被判失败？</strong>
+不会，但需要配合微调机制。首次满足时先保持指令，只有连续 6 步无有效接触才沿原方向小幅下探（每次 0.25 mm），最多 4 次。本轮三例的分离距离是 −0.340 / −0.498 / −0.002 mm，第三例几乎贴着零，说明阈值与微调步长是配套的。</p>
+<p><strong>Q3：为什么不用现成的运动规划库？</strong>
+这轮只用 NumPy 与 SciPy：增量 IK 用 <code>least_squares</code>，路点用 smoothstep 采样，限位与速度在规划阶段校验。依赖少，跨环境复现的成本就低；代价是没有做碰撞感知的全局规划，姿态是按物体形态预设再有限微调。换一批形状差异更大的物体，策略表得扩——更通用的路子是从点云或网格自动估接触面法线，本轮没做。</p>
+<p><strong>Q4：换台机器能逐字节复现吗？</strong>
+不承诺。物理接触结果依赖 GPU、驱动与 PhysX 版本，跨机器不保证逐字节一致，验收应看 <code>outcome=contact</code> 与 <code>visible_surface=touch</code>。同机同版本实测可逐字节复现，并留有 SHA-256 清单。换显卡或驱动后建议先跑单例试水。</p>
+<p><strong>Q5：6 帧、2 mm、8 cm 这些阈值怎么定？</strong>
+都是本轮实测调出来的，不是理论推导。碰上更软或更轻的物体，6 帧可能偏严、2 mm 可能偏松，需要按材质重新标定。把它们写成配置项而不是硬编码，是这类仿真任务最值得先做的一步。</p>
+<p><strong>Q6：容器里 GPU 进不去，最快的定位顺序是什么？</strong>
+按「宿主 <code>nvidia-smi</code> → 容器内 <code>/dev/nvidia*</code> → <code>nvidia-ctk</code> 版本与 <code>/etc/cdi/</code> → docker runtimes」四步查。若前三步都正常而 <code>docker run --gpus all</code> 仍报 <code>no known GPU vendor from CDI</code>，基本就是缺 CDI 规格文件。</p>
+<hr>
+<h2 id="九结论">九、结论</h2>
+<p>这轮真正解决的不是「让夹爪碰到物体」，而是「怎么算碰到」。凡是自己给自己判卷的环节，标准松一点就等于把自己骗一遍——判据写松了，日志里会全绿，结果却可能是错的。</p>
+<p>三条可以迁移到别的项目里的经验：</p>
+<ol>
+<li><strong>判据要与实现解耦</strong>。用独立进程、独立几何、独立时间窗去验证，别让被测对象自己证明自己。</li>
+<li><strong>把「可复现」当交付标准</strong>。环境容器化、独立复核、结构化日志三层，比一个漂亮的最终数字更值钱；每一行结果都应该能回查到具体帧。</li>
+<li><strong>先评估再动手</strong>。这轮专门做过一次「脱离容器、裸机原生运行」的可行性评估，结论是不做——磁盘、ROS 版本、系统支持矩阵三条都不满足。那段没产出一行功能代码，却挡住了一次大概率半途而废的迁移。</li>
+</ol>
+<p>最后留一句边界：文中阈值来自一次本地仿真运行，未在第三方硬件复现；按材质重新标定之前，别把它们当成通用常数。</p>
+<h3 id="延伸阅读">延伸阅读</h3>
+<ul>
+<li><a href="https://docs.isaacsim.omniverse.nvidia.com/4.5.0/index.html">Isaac Sim 4.5 官方文档</a> · <a href="https://docs.ros.org/en/humble/index.html">ROS 2 Humble 文档</a> · <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html">NVIDIA Container Toolkit / CDI</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.least_squares.html">SciPy least_squares</a></li>
+<li><a href="https://docs.omniverse.nvidia.com/physx/latest/">Omniverse PhysX 文档</a>：接触报告与碰撞几何的行为说明</li>
+<li>本站前作：<a href="https://CGmoke.github.io/coding/BLOG_RAGU_VLA/">RAGu 论文解读：检索增强让 VLA 零样本适配</a>——从「检索到的信息以什么形式进入策略」这个角度看判据设计</li>
+<li>同期论文：<a href="https://arxiv.org/abs/2611.29208">Force2Act（arXiv 2611.29208）</a>：「感觉到力」不等于「知道该怎么随力调整」，与本文「有接触事件」不等于「真的碰到了」是同一种判据意识，只是落在力控层</li>
+</ul>
+<hr>
+<blockquote>
+<p>数据均来自 2026-11-24 一次本地 ROS 2 + Isaac Sim 4.5 仿真运行的结构化日志，未在第三方硬件复现；阈值由该轮实测调出。本文首发于本站，转载请注明出处。</p>
+</blockquote> </div> <section id="giscus-comments" aria-label="评论区" data-astro-cid-an2nl7ar> <h2 class="comment-title" data-astro-cid-an2nl7ar>评论区</h2> <div class="giscus" data-astro-cid-an2nl7ar></div> <script src="https://giscus.app/client.js" data-repo="CGmoke/CGmoke.github.io" data-repo-id="R_kgDOUSY9Ag" data-category="Announcements" data-category-id="DIC_kwDOUSY9As4DFcs4" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async></script> </section>   <div class="mt-8"> <section class="related-body markdown-width font-monda break-words mt-5 leading-7 font-normal text-base overflow-x-hidden" data-astro-cid-2oq4tqwl> <div class="relative overflow-hidden" data-astro-cid-2oq4tqwl> <div data-astro-cid-2oq4tqwl> <ul class="grid mobile-articles gap-4 p-0 m-0 list-none" data-astro-cid-2oq4tqwl> <li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/Python算法刷题全攻略" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/Python算法刷题全攻略.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> Python算法刷题全攻略 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> Python算法刷题全攻略 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_RAGU_VLA" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/RAGu-VLA.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> RAGu 论文解读：检索增强让 VLA 零样本适配，真实机器人成功率 20%→80% </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> RAGu（arXiv 2611.10894）把检索增强从语言模型搬到机器人 VLA：域外轨迹翘曲 + 策略感知检索 + 能量场引导去噪，不训练不扩上下文，真实机器人成功率从 20% 提到 80%。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_ASTRO_OUTDIR_VERIFY" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/Astro-OutDir-Verification.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> 构建成功也可能验错目录：Astro 发布脚本的 outDir 对账陷阱 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 传入 --outdir 后，构建脚本为什么仍可能检查旧 dist？我用一次真实运行复现了输出目录与验收目录错位：两次构建都生成 13 页，脚本返回成功，但检查的是 20:02:01 的旧产物，而不是 20:02:19 的新目录。本文给出根因、最小修法与三项回归测试。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/天轶2.5迎宾机器人开发实录" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/天轶_greeting.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> 天轶2.5迎宾机器人开发实录 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 一个 ROS 2 Jazzy 的实机迎宾机器人项目，从需求评审、接口冻结， 到实机流式关节控制的完整开发记录。 </div> </a> </li> </ul> </div> </div> </section>  </div>   </div> </main> <aside class="hidden xl:block w-64 shrink-0 sticky top-0 h-screen z-20 pl-1 pr-2 pt-28 overflow-y-auto desktop-only"> <div class="anchor catalogue w-full"> <div><div class="anchor sticky-module fixed sm:px-10 anchor-catalogue lg:inline-block w-60 catalogue" data-pagefind-ignore data-astro-cid-obewoz47><button class="header" title="高高山上走" data-pagefind-ignore data-astro-cid-obewoz47><div class="title truncate" data-astro-cid-obewoz47>Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」</div></button><ol class="catalogue " data-pagefind-ignore data-astro-cid-obewoz47><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#isaac-sim-接触判定踩坑为什么有接触事件不等于真的碰到了" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-1" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>Isaac Sim 接触判定踩坑：为什么「有接触事件」不等于「真的碰到了」</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#一问题三类假碰到" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>一、问题：三类「假碰到」</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#11-正间隙的假阳性" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>1.1 正间隙的假阳性</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#12-蹭到碰撞外壳" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>1.2 蹭到碰撞外壳</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#13-把物体顶飞" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>1.3 把物体顶飞</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#二前置先让仿真本身可信" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>二、前置：先让仿真本身可信</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#21-abi-契约跑-isaac-sim-的进程必须能-import-到-humble-的-rclpy" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.1 ABI 契约：跑 Isaac Sim 的进程必须能 import 到 Humble 的 rclpy</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#22-docker-29-的-gpu-穿透cdi-规格要显式生成" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.2 Docker 29 的 GPU 穿透：CDI 规格要显式生成</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#23-驱动-595x-会崩在-librtxscenedbpluginso" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.3 驱动 595.x 会崩在 librtx.scenedb.plugin.so</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#24-官方-omnigraph-挂载失败--现场搭最小图" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.4 官方 OmniGraph 挂载失败 → 现场搭最小图</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#三双判据把假阳性挤掉" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>三、双判据：把假阳性挤掉</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#31-物理侧与几何侧" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.1 物理侧与几何侧</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#32-为什么必须加时间窗" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.2 为什么必须加时间窗</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#33-位移上限判据要管后果" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.3 位移上限：判据要管「后果」</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#四按形态选姿态一套参数为什么打不了天下" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>四、按形态选姿态：一套参数为什么打不了天下</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#五从指令值到实测值控制侧的三个细节" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>五、从指令值到实测值：控制侧的三个细节</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#51-起点用实测关节位姿不用指令值" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.1 起点用实测关节位姿，不用指令值</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#52-等实测到位才允许合指" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.2 等实测到位，才允许合指</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#53-碰完不归位但把脱离变成硬条件" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.3 碰完不归位，但把「脱离」变成硬条件</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#六证据链让每一行结果都能回查到具体帧" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>六、证据链：让每一行结果都能回查到具体帧</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#判据要与被测对象解耦" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>判据要与被测对象解耦</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#七六个坑一句话清单" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>七、六个坑，一句话清单</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#八faq" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>八、FAQ</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#九结论" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>九、结论</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#延伸阅读" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>延伸阅读</span></a></li></ol></div></div> </div> </aside> </div> </div> </div>   <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>    <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>

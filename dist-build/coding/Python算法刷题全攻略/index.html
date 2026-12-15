@@ -1,0 +1,902 @@
+<!DOCTYPE html><html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>Python算法刷题全攻略 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="Python算法刷题全攻略 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/Python%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E5%85%A8%E6%94%BB%E7%95%A5/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="article"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><link rel="stylesheet" href="/_astro/BLOG_ASTRO_OUTDIR_VERIFY.-Kx841Jl.css">
+<style>.related-body[data-astro-cid-2oq4tqwl]{font-family:Monda,Arial,sans-serif;word-break:break-word;margin-top:20px;margin-bottom:20px;line-height:1.75;font-weight:400;font-size:15px;overflow-x:hidden}.related-body[data-astro-cid-2oq4tqwl] .mobile-articles[data-astro-cid-2oq4tqwl]{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;padding:0;margin:0;list-style:none}.related-body[data-astro-cid-2oq4tqwl] .description[data-astro-cid-2oq4tqwl]{margin-bottom:.618rem;font-size:12.432px}.related-body[data-astro-cid-2oq4tqwl] .list-item[data-astro-cid-2oq4tqwl]{width:auto;transition:background- .25s;overflow:hidden}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]:after{content:"";position:absolute;width:100%;height:100%;top:0;left:0;background:linear-gradient(to top,rgba(0,0,0,.2) 20%,rgba(0,0,0,.1) 50%,transparent 90%)}.related-body[data-astro-cid-2oq4tqwl] .title[data-astro-cid-2oq4tqwl]{font-size:13.58px;margin-top:.618rem;margin-bottom:.309rem;font-weight:700;display:block;width:100%;padding:0 .618rem;transition:color .1s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.related-body[data-astro-cid-2oq4tqwl] .thumbnail[data-astro-cid-2oq4tqwl]{position:relative;display:block;width:100%;height:5.5rem;opacity:.88;background-color:var(--module-bg-darker-2);transition:all .1s}.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:hover,.related-body[data-astro-cid-2oq4tqwl] a[data-astro-cid-2oq4tqwl]:focus{color:#000000db}.related-body[data-astro-cid-2oq4tqwl] .item-article[data-astro-cid-2oq4tqwl]:hover .thumbnail[data-astro-cid-2oq4tqwl]{opacity:1}.catalogue[data-astro-cid-obewoz47]{max-height:36rem;margin-top:7px;padding:.618rem 1rem;padding-left:0;overflow-y:auto;scroll-snap-type:y mandatory}.anchor[data-astro-cid-obewoz47]{border:1px dashed #abaaaa;padding:1rem;display:flex;flex-direction:column}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{display:block;width:100%;border:1px dashed #abaaaa;border-radius:4px;text-align:left}.anchor[data-astro-cid-obewoz47] .catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{margin:0;padding:0}.toc-link[data-astro-cid-obewoz47]{display:flex;align-items:center;text-decoration:none}.toc-link[data-astro-cid-obewoz47] .toc-icon[data-astro-cid-obewoz47]{margin-right:8px}ul[data-astro-cid-obewoz47],ol[data-astro-cid-obewoz47]{padding-left:3em;vertical-align:baseline}.catalogue[data-astro-cid-obewoz47] li[data-astro-cid-obewoz47]{border-bottom:1px dashed var(--module-bg-darker-2);overflow:hidden}.truncated-title[data-astro-cid-obewoz47]{color:#000000b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.text[data-astro-cid-obewoz47]{font-size:14px!important;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:from-font;text-decoration-style:dotted}.header[data-astro-cid-obewoz47]{display:flex;flex-shrink:0;height:4rem;line-height:25px;padding-left:3px;padding-right:3px}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;overflow:hidden;font-size:15px}.title[data-astro-cid-obewoz47]{font-weight:700;color:#000000b3;font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47] .read[data-astro-cid-obewoz47]{font-size:12px}.dark .truncated-title[data-astro-cid-obewoz47]{color:#ffffffbf}.dark .anchor[data-astro-cid-obewoz47] .header[data-astro-cid-obewoz47],.dark .title[data-astro-cid-obewoz47]{color:#ffffffd9}#giscus-comments[data-astro-cid-an2nl7ar]{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #ececec}html.dark #giscus-comments[data-astro-cid-an2nl7ar]{border-top-color:#ffffff26}#giscus-comments[data-astro-cid-an2nl7ar] .comment-title[data-astro-cid-an2nl7ar]{font-size:1.25rem;font-weight:600;margin-bottom:1rem}
+</style>
+<link rel="stylesheet" href="/_astro/aboutme.-852eFpJ.css"><script type="module" src="/_astro/hoisted.DZNXrTQE.js"></script></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <html lang="zh-CN" class="scroll-smooth"> <head><meta charset="utf-8"><meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v4.16.19"><link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin><link rel="preconnect" href="https://at.alicdn.com" crossorigin><title>Python算法刷题全攻略 | 沧歌的博客</title><meta property="og:site_name" content="沧歌的博客"><meta property="og:title" content="Python算法刷题全攻略 | 沧歌的博客"><meta property="og:url" content="https://cgmoke.github.io/coding/Python%E7%AE%97%E6%B3%95%E5%88%B7%E9%A2%98%E5%85%A8%E6%94%BB%E7%95%A5/"><meta property="og:image" content="https://cgmoke.github.io/ogImage.jpg"><meta property="og:description" content="沧歌的博客 —— 记录学习、生活与思考。"><meta property="og:type" content="website"><script>
+  (function() {
+    function getTheme() {
+      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
+      if (storedTheme) return storedTheme
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+
+    function setTheme(newTheme) {
+      const html = document.documentElement
+      const isDark = newTheme === 'dark'
+      html.classList.toggle('dark', isDark)
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('theme', newTheme)
+      }
+    }
+
+    window.__setTheme = setTheme
+    window.__getTheme = getTheme
+
+    setTheme(getTheme())
+    document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
+
+    document.addEventListener('theme-change', (e) => {
+      setTheme(e.detail.theme)
+    })
+  })()
+</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"></head> <body class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"> <canvas id="starry-canvas"></canvas>    <div class="relative min-h-screen w-full"> <div class="flex w-full"> <aside id="sidebar-desktop" class="hidden lg:flex lg:flex-col fixed top-0 left-0 h-screen w-80 px-8 py-12 overflow-y-auto z-30"> <div class="flex flex-col gap-5 items-center w-full"> <div class="relative group"> <img class="w-28 h-28 rounded-full border-4 border-white/20 dark:border-white/10 shadow-lg transition-transform duration-300 group-hover:scale-105" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像" width="112" height="112" decoding="async"> <div class="absolute -bottom-1 -right-1"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> <div class="mediate w-full text-center" data-pagefind-ignore> <p class="font-bold text-2xl defaultColor">沧歌</p> <div class="text-gray-500 dark:text-gray-400 text-sm font-light my-2"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> <nav class="flex flex-col gap-1.5 w-full nav-webfont" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-500 dark:text-slate-400 text-xs mediate text-center mt-2" data-pagefind-ignore> <p class="mb-1">✨ Blog since 2026</p> <p>Made with ❤️ by Astro</p> </div> </div> </aside> <div id="mobile-navbar" class="fixed top-0 left-0 w-full z-40 lg:hidden"> <div class="toggle bg-frostedGlass/90 dark:bg-markerShadow/90 backdrop-blur-md header-navbar" data-pagefind-ignore> <div class="toggle-menu" id="toggle"> <i class="iconfont icon-menu"></i> </div> <div class="header-slogan" data-pagefind-ignore>沧歌的博客</div> <div class="toggle-menu pr-2"> <button id="theme-toggle-btn" class="relative h-9 w-9 rounded-lg bg-white/50 dark:bg-black/30 hover:bg-white/70 dark:hover:bg-black/50 transition-all duration-300 flex items-center justify-center border border-white/20 dark:border-white/10 shadow-sm hover:shadow-md group" aria-label="切换主题" title="切换主题" data-astro-cid-cp4oi4cm> <span class="sun-icon absolute transition-all duration-300 text-yellow-500 group-hover:rotate-180" data-astro-cid-cp4oi4cm> <i class="iconfont icon-sun text-lg" data-astro-cid-cp4oi4cm></i> </span> <span class="moon-icon absolute transition-all duration-300 text-blue-300 group-hover:-rotate-12" data-astro-cid-cp4oi4cm> <i class="iconfont icon-moon text-lg" data-astro-cid-cp4oi4cm></i> </span> </button>   </div> </div> </div> <aside id="sidebar-mobile" class="fixed top-0 left-0 h-full w-3/4 max-w-sm z-50 lg:hidden -translate-x-full transition-transform duration-300 mobile-menu"> <div class="h-full w-full bg-slate-900/95 dark:bg-slate-900/95 backdrop-blur-lg overflow-y-auto"> <div class="flex flex-col gap-5 items-start p-8 pt-20"> <div class="flex items-center gap-4 w-full"> <div class="relative flex-shrink-0"> <img class="w-16 h-16 rounded-full border-2 border-white/20 dark:border-white/10 shadow-lg" src="https://avatars.githubusercontent.com/u/202474769?v=4" alt="头像"> </div> <div class="text-left flex-1 min-w-0"> <p class="font-bold text-xl font-name text-white">沧歌</p> <div class="text-gray-400 text-sm font-light truncate"> <p class="italic">「 行而不辍，未来可期 」</p> </div> </div> </div> <nav class="flex flex-wrap gap-3 w-full nav-webfont justify-start" data-pagefind-ignore> <a href="/"> <span class="nav-icon">🏠</span> <span class="nav-label">主页</span> </a><a href="/article"> <span class="nav-icon">📚</span> <span class="nav-label">文章归档</span> </a><a href="/subscribe"> <span class="nav-icon">📡</span> <span class="nav-label">订阅中心</span> </a><a href="/aboutme"> <span class="nav-icon">👤</span> <span class="nav-label">关于我</span> </a> </nav> <div class="text-slate-400 text-xs mediate text-left mt-2" data-pagefind-ignore>
+Blog since 2026 </div> </div> </div> </aside> <div id="sidebar-mask" class="fixed inset-0 z-40 bg-black/40 hidden lg:hidden backdrop-blur-sm"></div> <div class="flex-1 min-w-0 w-full lg:ml-80 flex justify-center"> <main class="w-auto max-w-6xl min-w-0"> <div class="px-4 lg:px-8 pt-20 lg:pt-28 pb-16 lg:pb-28 relative">  <div id="markdown-body" class="markdown-body markdown-width surface-card surface-card--static p-6 dark:text-snowfallWhite"> <h1>Python算法刷题全攻略</h1> <div class="text-slate-500 dark:text-slate-400 text-sm mt-2 mb-6 flex flex-wrap items-center gap-3"> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-clock-outlined"></i> <span>2026/09/12</span> </span> <span class="inline-flex items-center gap-1"> <i class="iconfont icon-category"></i> <span>编程</span> </span> </div> <h1 id="python-算法刷题全攻略从入门到进阶的实战方法论">Python 算法刷题全攻略：从入门到进阶的实战方法论</h1>
+<blockquote>
+<p>面向两类读者：<strong>刚入门的算法小白</strong>和<strong>已经刷过一些题、想要体系化突破的老手</strong>。
+编程语言统一使用 <strong>Python</strong>。本文不求「量」，只求「质」——每个知识点都讲清楚<strong>为什么</strong>、<strong>怎么写</strong>、<strong>什么时候用</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#%E4%B8%80%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8-python-%E5%88%B7%E9%A2%98">为什么用 Python 刷题</a></li>
+<li><a href="#%E4%BA%8Cpython-%E5%88%B7%E9%A2%98%E5%B7%A5%E5%85%B7%E7%AE%B1">Python 刷题工具箱（新手必看，老手速查）</a></li>
+<li><a href="#%E4%B8%89%E9%AB%98%E9%A2%91%E9%A2%98%E5%9E%8B%E4%B8%8E%E8%80%83%E7%82%B9">高频题型与考点（由浅入深）</a></li>
+<li><a href="#%E5%9B%9B%E5%88%B7%E9%A2%98%E5%B9%B3%E5%8F%B0%E6%A8%AA%E5%90%91%E5%AF%B9%E6%AF%94">刷题平台横向对比</a></li>
+<li><a href="#%E4%BA%94%E5%88%B7%E9%A2%98%E6%96%B9%E6%B3%95%E8%AE%BA">刷题方法论：从入门到进阶的路径</a></li>
+<li><a href="#%E5%85%AD%E7%BB%93%E8%AF%AD">结语</a></li>
+</ol>
+<hr>
+<h2 id="一为什么用-python-刷题">一、为什么用 Python 刷题</h2>
+<p>先破除一个误区：<strong>「Python 太慢，不适合刷算法」</strong>。</p>
+<p>这个说法只对了一半。Python 的执行速度确实远慢于 C++，但在 99% 的面试题和大量竞赛题中，<strong>你真正的瓶颈是「思路」，而不是「常数」</strong>。只要复杂度写对（通常 O(n log n) 以内），Python 完全够用。</p>
+<p>Python 刷题的优势：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">优势</th><th align="left">说明</th></tr></thead><tbody><tr><td align="left"><strong>语法简洁</strong></td><td align="left">少写一半样板代码，把精力留给算法本身</td></tr><tr><td align="left"><strong>内置数据结构强大</strong></td><td align="left"><code>list</code>、<code>dict</code>、<code>set</code>、<code>deque</code>、<code>heapq</code>、<code>Counter</code> 开箱即用</td></tr><tr><td align="left"><strong>整数不溢出</strong></td><td align="left">大数运算、取模天然安全，无需考虑 <code>long long</code></td></tr><tr><td align="left"><strong>代码即伪代码</strong></td><td align="left">面试时写出来更接近可读的思路，沟通成本低</td></tr></tbody></table>
+<p>一句话：<strong>用 Python 刷题，练的是思维，不是打字速度。</strong></p>
+<hr>
+<h2 id="二python-刷题工具箱">二、Python 刷题工具箱</h2>
+<blockquote>
+<p>这一节既是新手的「语法补课」，也是老手的「速查手册」。建议收藏。</p>
+</blockquote>
+<h3 id="21-内置数据结构速查">2.1 内置数据结构速查</h3>
+<h4 id="list--万能序列">list —— 万能序列</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">a = [</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#D4D4D4">a.append(</span><span style="color:#B5CEA8">4</span><span style="color:#D4D4D4">)              </span><span style="color:#6A9955"># 尾部追加</span></span>
+<span class="line"><span style="color:#D4D4D4">a.pop()                  </span><span style="color:#6A9955"># 弹出尾部</span></span>
+<span class="line"><span style="color:#D4D4D4">a.insert(</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">)           </span><span style="color:#6A9955"># 头部插入 O(n)，慎用</span></span>
+<span class="line"><span style="color:#D4D4D4">a[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">:</span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">]                   </span><span style="color:#6A9955"># 切片，返回新列表</span></span>
+<span class="line"><span style="color:#D4D4D4">a.sort()                 </span><span style="color:#6A9955"># 原地排序</span></span>
+<span class="line"><span style="color:#D4D4D4">b = </span><span style="color:#DCDCAA">sorted</span><span style="color:#D4D4D4">(a)            </span><span style="color:#6A9955"># 返回新列表</span></span>
+<span class="line"></span></code></pre>
+<p><strong>两个高频易错点：</strong></p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 1. 深拷贝 2D 数组：必须用列表推导，不能用乘法</span></span>
+<span class="line"><span style="color:#D4D4D4">grid = [[</span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">] * n </span><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> _ </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(m)]   </span><span style="color:#6A9955"># 正确，每行独立</span></span>
+<span class="line"><span style="color:#6A9955"># grid = [[False] * n] * m               # 错误！所有行指向同一对象</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 2. 回溯中保存路径必须复制一份</span></span>
+<span class="line"><span style="color:#D4D4D4">res.append(path[:])      </span><span style="color:#6A9955"># 复制一份</span></span>
+<span class="line"><span style="color:#6A9955"># res.append(path)       # 错误！path 后续会被修改</span></span>
+<span class="line"></span></code></pre>
+<h4 id="dict--哈希表时间换空间的核心">dict —— 哈希表，时间换空间的核心</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">d = {}</span></span>
+<span class="line"><span style="color:#D4D4D4">d.get(key, </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">)            </span><span style="color:#6A9955"># 不存在时返回默认值，避免 KeyError</span></span>
+<span class="line"><span style="color:#D4D4D4">d[key] = d.get(key, </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">) + </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">   # 经典「计数 +1」写法</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> k, v </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> d.items():       </span><span style="color:#6A9955"># 遍历键值对</span></span>
+<span class="line"><span style="color:#C586C0">    pass</span></span>
+<span class="line"></span></code></pre>
+<h4 id="set--去重与快速查找">set —— 去重与快速查找</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">seen = </span><span style="color:#4EC9B0">set</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#C586C0">if</span><span style="color:#D4D4D4"> x </span><span style="color:#569CD6">in</span><span style="color:#D4D4D4"> seen:            </span><span style="color:#6A9955"># O(1) 查找</span></span>
+<span class="line"><span style="color:#C586C0">    pass</span></span>
+<span class="line"><span style="color:#D4D4D4">a &#x26; b                    </span><span style="color:#6A9955"># 交集</span></span>
+<span class="line"><span style="color:#D4D4D4">a | b                    </span><span style="color:#6A9955"># 并集</span></span>
+<span class="line"></span></code></pre>
+<h4 id="字符串">字符串</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">s.split()                </span><span style="color:#6A9955"># 按空白切分</span></span>
+<span class="line"><span style="color:#D4D4D4">s.split(</span><span style="color:#CE9178">','</span><span style="color:#D4D4D4">)             </span><span style="color:#6A9955"># 按指定字符切分</span></span>
+<span class="line"><span style="color:#CE9178">','</span><span style="color:#D4D4D4">.join(items)          </span><span style="color:#6A9955"># 拼接</span></span>
+<span class="line"><span style="color:#D4D4D4">s.strip()                </span><span style="color:#6A9955"># 去首尾空白</span></span>
+<span class="line"><span style="color:#D4D4D4">s.count(</span><span style="color:#CE9178">'a'</span><span style="color:#D4D4D4">)             </span><span style="color:#6A9955"># 计数</span></span>
+<span class="line"><span style="color:#D4D4D4">s.find(</span><span style="color:#CE9178">'a'</span><span style="color:#D4D4D4">)              </span><span style="color:#6A9955"># 查找下标，不存在返回 -1</span></span>
+<span class="line"><span style="color:#D4D4D4">s[i:j]                   </span><span style="color:#6A9955"># 切片（字符串不可变，切片产生新串）</span></span>
+<span class="line"></span></code></pre>
+<h3 id="22-collections-模块--竞赛三件套">2.2 collections 模块 —— 竞赛三件套</h3>
+<h4 id="deque--bfs-的标配队列">deque —— BFS 的标配队列</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> collections </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> deque</span></span>
+<span class="line"><span style="color:#D4D4D4">q = deque()</span></span>
+<span class="line"><span style="color:#D4D4D4">q.append(x)              </span><span style="color:#6A9955"># 入队尾</span></span>
+<span class="line"><span style="color:#D4D4D4">q.popleft()              </span><span style="color:#6A9955"># 出队头，O(1)</span></span>
+<span class="line"><span style="color:#D4D4D4">q.appendleft(x)          </span><span style="color:#6A9955"># 入队头</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>为什么不用 <code>list.pop(0)</code>？因为 <code>pop(0)</code> 是 <strong>O(n)</strong>，BFS 里会让复杂度直接退化。</p>
+</blockquote>
+<h4 id="counter--一键计数">Counter —— 一键计数</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> collections </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> Counter</span></span>
+<span class="line"><span style="color:#D4D4D4">cnt = Counter(</span><span style="color:#CE9178">"aabbbcccc"</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955"># Counter({'c':4,'b':3,'a':2})</span></span>
+<span class="line"><span style="color:#D4D4D4">cnt.most_common(</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">)           </span><span style="color:#6A9955"># 出现最多的元素</span></span>
+<span class="line"></span></code></pre>
+<h4 id="defaultdict--免去判键">defaultdict —— 免去判键</h4>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> collections </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> defaultdict</span></span>
+<span class="line"><span style="color:#D4D4D4">adj = defaultdict(</span><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">)      </span><span style="color:#6A9955"># 建图时自动创建空列表</span></span>
+<span class="line"><span style="color:#D4D4D4">adj[u].append(v)</span></span>
+<span class="line"></span></code></pre>
+<h4 id="ordereddict--手写-lru-缓存">OrderedDict —— 手写 LRU 缓存</h4>
+<p><code>OrderedDict</code> 能记住插入顺序，配合 <code>move_to_end</code> 和 <code>popitem</code> 可实现 O(1) 的 LRU：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> collections </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> OrderedDict</span></span>
+<span class="line"><span style="color:#569CD6">class</span><span style="color:#4EC9B0"> LRU</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> __init__</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">cap</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.cap = cap</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.d = OrderedDict()</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> get</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">key</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> key </span><span style="color:#569CD6">not</span><span style="color:#569CD6"> in</span><span style="color:#569CD6"> self</span><span style="color:#D4D4D4">.d: </span><span style="color:#C586C0">return</span><span style="color:#D4D4D4"> -</span><span style="color:#B5CEA8">1</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.d.move_to_end(key)          </span><span style="color:#6A9955"># 标记为最近使用</span></span>
+<span class="line"><span style="color:#C586C0">        return</span><span style="color:#569CD6"> self</span><span style="color:#D4D4D4">.d[key]</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> put</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">key</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">val</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> key </span><span style="color:#569CD6">in</span><span style="color:#569CD6"> self</span><span style="color:#D4D4D4">.d:</span></span>
+<span class="line"><span style="color:#569CD6">            self</span><span style="color:#D4D4D4">.d.move_to_end(key)</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.d[key] = val</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#DCDCAA"> len</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.d) > </span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.cap:</span></span>
+<span class="line"><span style="color:#569CD6">            self</span><span style="color:#D4D4D4">.d.popitem(</span><span style="color:#9CDCFE">last</span><span style="color:#D4D4D4">=</span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955"># 淘汰最久未使用</span></span>
+<span class="line"></span></code></pre>
+<h3 id="23-heapq--堆优先队列">2.3 heapq —— 堆（优先队列）</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> heapq</span></span>
+<span class="line"><span style="color:#D4D4D4">h = []</span></span>
+<span class="line"><span style="color:#D4D4D4">heapq.heappush(h, x)     </span><span style="color:#6A9955"># 入堆</span></span>
+<span class="line"><span style="color:#D4D4D4">top = heapq.heappop(h)   </span><span style="color:#6A9955"># 弹出最小元素</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>注意：<code>heapq</code> 默认是<strong>小根堆</strong>。要「求前 K 大」或「大根堆」，存<strong>负值</strong>即可：<code>heappush(h, -x)</code>。</p>
+</blockquote>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 求前 K 大（用小根堆维护，堆顶即第 K 大）</span></span>
+<span class="line"><span style="color:#D4D4D4">h = []</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> x </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> nums:</span></span>
+<span class="line"><span style="color:#D4D4D4">    heapq.heappush(h, x)</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#DCDCAA"> len</span><span style="color:#D4D4D4">(h) > k:</span></span>
+<span class="line"><span style="color:#D4D4D4">        heapq.heappop(h)   </span><span style="color:#6A9955"># 弹出最小的，剩下的 k 个就是前 K 大</span></span>
+<span class="line"></span></code></pre>
+<h3 id="24-bisect--二分查找的内置实现">2.4 bisect —— 二分查找的内置实现</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> bisect</span></span>
+<span class="line"><span style="color:#D4D4D4">a = [</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">5</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">7</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#D4D4D4">bisect.bisect_left(a, </span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">)    </span><span style="color:#6A9955"># 2，第一个 >= 3 的下标</span></span>
+<span class="line"><span style="color:#D4D4D4">bisect.bisect_right(a, </span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955"># 4，第一个 > 3 的下标</span></span>
+<span class="line"></span></code></pre>
+<p><code>bisect</code> 只适用于<strong>已经排序</strong>的数组。但很多题目需要<strong>自定义判定函数</strong>（二分答案），这时必须手写模板——见 <a href="#33-%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE%E4%B8%8E%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88">3.3 节</a>。</p>
+<h3 id="25-functools--记忆化搜索的开关">2.5 functools —— 记忆化搜索的开关</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> functools </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> lru_cache</span></span>
+<span class="line"><span style="color:#DCDCAA">@lru_cache</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">)         </span><span style="color:#6A9955"># Python 3.9+ 可直接用 @cache</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> fib</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">n</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> n </span><span style="color:#C586C0">if</span><span style="color:#D4D4D4"> n &#x3C;= </span><span style="color:#B5CEA8">1</span><span style="color:#C586C0"> else</span><span style="color:#D4D4D4"> fib(n-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">) + fib(n-</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"></span></code></pre>
+<p>加一个装饰器，就能把指数级的递归暴搜变成记忆化搜索（很多 DP 都可以这样写，见 <a href="#37-%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">3.7 节</a>）。</p>
+<h3 id="26-itertools--排列组合与累加">2.6 itertools —— 排列组合与累加</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> itertools </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> permutations, combinations, accumulate, product</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">(permutations([</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">]))          </span><span style="color:#6A9955"># 全排列</span></span>
+<span class="line"><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">(combinations([</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">], </span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">))       </span><span style="color:#6A9955"># 组合</span></span>
+<span class="line"><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">(accumulate([</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">3</span><span style="color:#D4D4D4">,</span><span style="color:#B5CEA8">4</span><span style="color:#D4D4D4">]))          </span><span style="color:#6A9955"># [1,3,6,10] 前缀和</span></span>
+<span class="line"><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">(product(</span><span style="color:#CE9178">'ab'</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">'12'</span><span style="color:#D4D4D4">))            </span><span style="color:#6A9955"># 笛卡尔积</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>竞赛里 <code>itertools.permutations</code> 能快速帮你验证手写回溯是否正确，但正式提交时<strong>不要依赖它</strong>——它是暴力枚举，容易超时。</p>
+</blockquote>
+<h3 id="27-math--数论常用">2.7 math —— 数论常用</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> math </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> gcd, lcm, comb, factorial, isqrt, inf</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D4D4D4">gcd(</span><span style="color:#B5CEA8">12</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">18</span><span style="color:#D4D4D4">)              </span><span style="color:#6A9955"># 6，最大公约数</span></span>
+<span class="line"><span style="color:#D4D4D4">lcm(</span><span style="color:#B5CEA8">4</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">6</span><span style="color:#D4D4D4">)                </span><span style="color:#6A9955"># 12，最小公倍数（Python 3.9+）</span></span>
+<span class="line"><span style="color:#D4D4D4">comb(n, k)               </span><span style="color:#6A9955"># 组合数 C(n,k)</span></span>
+<span class="line"><span style="color:#D4D4D4">isqrt(n)                 </span><span style="color:#6A9955"># 整数平方根（向下取整）</span></span>
+<span class="line"><span style="color:#4EC9B0">float</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'inf'</span><span style="color:#D4D4D4">)             </span><span style="color:#6A9955"># 正无穷</span></span>
+<span class="line"><span style="color:#D4D4D4">-math.inf                </span><span style="color:#6A9955"># 负无穷</span></span>
+<span class="line"></span></code></pre>
+<h3 id="28-排序技巧">2.8 排序技巧</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 1. 自定义 key</span></span>
+<span class="line"><span style="color:#D4D4D4">nums.sort(</span><span style="color:#9CDCFE">key</span><span style="color:#D4D4D4">=</span><span style="color:#569CD6">lambda</span><span style="color:#9CDCFE"> x</span><span style="color:#D4D4D4">: x[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">])            </span><span style="color:#6A9955"># 按元组第二个元素排序</span></span>
+<span class="line"><span style="color:#D4D4D4">nums.sort(</span><span style="color:#9CDCFE">key</span><span style="color:#D4D4D4">=</span><span style="color:#569CD6">lambda</span><span style="color:#9CDCFE"> x</span><span style="color:#D4D4D4">: (x[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">], -x[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">]))   </span><span style="color:#6A9955"># 多关键字：第一个升序，第二个降序</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 2. 稳定排序：Python 的 sort 是稳定的，等价元素保持原序</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 3. 自定义比较器（Python 3 需 cmp_to_key）</span></span>
+<span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> functools </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> cmp_to_key</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#D4D4D4"> cmp(</span><span style="color:#9CDCFE">a</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">b</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> (a > b) - (a &#x3C; b)   </span><span style="color:#6A9955"># 返回 -1/0/1</span></span>
+<span class="line"><span style="color:#D4D4D4">nums.sort(</span><span style="color:#9CDCFE">key</span><span style="color:#D4D4D4">=cmp_to_key(cmp))</span></span>
+<span class="line"></span></code></pre>
+<h3 id="29-位运算速查">2.9 位运算速查</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">x &#x26; </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">            # 判断奇偶：1 为奇，0 为偶</span></span>
+<span class="line"><span style="color:#D4D4D4">x >> </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">           # 除以 2（向下取整）</span></span>
+<span class="line"><span style="color:#D4D4D4">x &#x3C;&#x3C; </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">           # 乘以 2</span></span>
+<span class="line"><span style="color:#D4D4D4">x &#x26; (x - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">)      </span><span style="color:#6A9955"># 去掉最低位的 1（经典技巧）</span></span>
+<span class="line"><span style="color:#D4D4D4">x &#x26; -x           </span><span style="color:#6A9955"># 取出最低位的 1（lowbit）</span></span>
+<span class="line"><span style="color:#D4D4D4">x ^ y            </span><span style="color:#6A9955"># 异或：找只出现一次的数字</span></span>
+<span class="line"><span style="color:#D4D4D4">mask &#x26; (</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; i)  </span><span style="color:#6A9955"># 判断第 i 位是否为 1</span></span>
+<span class="line"></span></code></pre>
+<h3 id="210-输入输出与递归优化竞赛必配">2.10 输入输出与递归优化（竞赛必配）</h3>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> sys</span></span>
+<span class="line"><span style="color:#D4D4D4">sys.setrecursionlimit(</span><span style="color:#B5CEA8">1_000_000</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955"># 调大递归深度（DFS 常配）</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 快速读入</span></span>
+<span class="line"><span style="color:#DCDCAA">input</span><span style="color:#D4D4D4"> = sys.stdin.readline</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 输出缓冲（交互题必须 flush）</span></span>
+<span class="line"><span style="color:#DCDCAA">print</span><span style="color:#D4D4D4">(ans, </span><span style="color:#9CDCFE">flush</span><span style="color:#D4D4D4">=</span><span style="color:#569CD6">True</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>竞赛中习惯性加上 <code>sys.setrecursionlimit</code>，否则深树 DFS 会 <code>RecursionError</code>。</p>
+</blockquote>
+<h3 id="211-第三方神器-sortedcontainers">2.11 第三方神器 sortedcontainers</h3>
+<p>Python 没有内置的「有序集合/有序列表」。当题目要求 O(log n) 插入、删除、求第 K 小/rank 时，可以用第三方库：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> sortedcontainers </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> SortedList</span></span>
+<span class="line"><span style="color:#D4D4D4">sl = SortedList()</span></span>
+<span class="line"><span style="color:#D4D4D4">sl.add(x)                </span><span style="color:#6A9955"># O(log n) 插入</span></span>
+<span class="line"><span style="color:#D4D4D4">sl.discard(x)            </span><span style="color:#6A9955"># O(log n) 删除</span></span>
+<span class="line"><span style="color:#D4D4D4">sl[k]                    </span><span style="color:#6A9955"># 第 k 小</span></span>
+<span class="line"><span style="color:#D4D4D4">sl.bisect_left(x)        </span><span style="color:#6A9955"># rank</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>LeetCode 已内置该库；Codeforces / AtCoder 的 Python 环境也支持。这是 Python 选手对抗「有序集合」类题目的重要武器。</p>
+</blockquote>
+<hr>
+<h2 id="三高频题型与考点">三、高频题型与考点</h2>
+<blockquote>
+<p>本节按<strong>由浅入深</strong>排列，覆盖比赛和面试最常见的题型。每个题型给出「识别信号 + 模板 + 一道例题」。</p>
+</blockquote>
+<h3 id="31-数组与双指针--在线枚举">3.1 数组与双指针 / 在线枚举</h3>
+<p><strong>识别信号</strong>：题目在数组上找「满足某种关系的两个位置」，且这种关系有单调性。</p>
+<p><strong>核心思想</strong>：与其枚举所有下标对 O(n²)，不如维护「遍历过程中遇到的最优值」在线更新，把复杂度降到 O(n)。</p>
+<p><strong>例题：买卖股票的最佳时机（LeetCode 121）</strong></p>
+<blockquote>
+<p>求某天买入、未来某天卖出能获得的最大利润。</p>
+</blockquote>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> maxProfit</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">prices</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    min_price = </span><span style="color:#4EC9B0">float</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'inf'</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955"># 维护已遍历部分的最小值</span></span>
+<span class="line"><span style="color:#D4D4D4">    ans = </span><span style="color:#B5CEA8">0</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> p </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> prices:</span></span>
+<span class="line"><span style="color:#D4D4D4">        ans = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(ans, p - min_price)   </span><span style="color:#6A9955"># 先算利润</span></span>
+<span class="line"><span style="color:#D4D4D4">        min_price = </span><span style="color:#DCDCAA">min</span><span style="color:#D4D4D4">(min_price, p)   </span><span style="color:#6A9955"># 再更新最小值，保证「买入在前」</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> ans</span></span>
+<span class="line"></span></code></pre>
+<p>这类「边遍历边维护一个历史最优值」的写法，我称之为<strong>在线枚举</strong>，是双指针/前缀最值的入门形态。</p>
+<p><strong>双指针</strong>是其推广：两个指针同向或相向移动，每次移动都「不回头」，从而 O(n) 扫完。</p>
+<h3 id="32-前缀和与差分">3.2 前缀和与差分</h3>
+<p><strong>识别信号</strong>：频繁求「子数组/区间的和」。</p>
+<p><strong>核心思想</strong>：预处理 <code>pre[i] = sum(nums[0..i-1])</code>，则任意区间和 <code>[l, r]</code> 可 O(1) 求出：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 区间和 = pre[r+1] - pre[l]</span></span>
+<span class="line"><span style="color:#D4D4D4">pre = [</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> x </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> nums:</span></span>
+<span class="line"><span style="color:#D4D4D4">    pre.append(pre[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] + x)</span></span>
+<span class="line"><span style="color:#D4D4D4">sum_lr = pre[r + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] - pre[l]</span></span>
+<span class="line"></span></code></pre>
+<p>配合 <code>itertools.accumulate</code> 或 <code>bisect</code>（前缀和数组通常递增，可二分）能解决大量题。差分是前缀和的逆运算，用于「区间统一加减」的批量更新。</p>
+<h3 id="33-二分查找与二分答案-重点">3.3 二分查找与二分答案 ⭐重点</h3>
+<p>二分是<strong>最容易在边界上翻车</strong>的算法，死循环、越界、多一少一都是常客。解决之道是<strong>不要死记「加一减一」，而要用统一的思维模型</strong>。</p>
+<h4 id="331-红蓝染色法一个模型吃透所有二分">3.3.1 红蓝染色法：一个模型吃透所有二分</h4>
+<p>想象把数组染成两种颜色：</p>
+<ul>
+<li><strong>红色</strong>：不满足条件的元素（在左边）；</li>
+<li><strong>蓝色</strong>：满足条件的元素（在右边）。</li>
+</ul>
+<p>二分的过程，就是不断用 <code>mid</code> 试探，把 <code>mid</code> 染成红或蓝，让红蓝的分界线逐渐逼近真正的答案。</p>
+<p>以「查找第一个 ≥ target 的下标」为例，条件 <code>check(mid) = nums[mid] >= target</code>：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> lower_bound</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">nums</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#6A9955">    # 开区间 (left, right)，循环不变量：</span></span>
+<span class="line"><span style="color:#6A9955">    #   nums[left]  &#x3C; target  （红）</span></span>
+<span class="line"><span style="color:#6A9955">    #   nums[right] >= target  （蓝）</span></span>
+<span class="line"><span style="color:#D4D4D4">    left, right = -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(nums)</span></span>
+<span class="line"><span style="color:#C586C0">    while</span><span style="color:#D4D4D4"> left + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C; right:          </span><span style="color:#6A9955"># 区间内还有未染色元素</span></span>
+<span class="line"><span style="color:#D4D4D4">        mid = (left + right) // </span><span style="color:#B5CEA8">2</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> nums[mid] >= target:      </span><span style="color:#6A9955"># 满足条件 → 染蓝</span></span>
+<span class="line"><span style="color:#D4D4D4">            right = mid</span></span>
+<span class="line"><span style="color:#C586C0">        else</span><span style="color:#D4D4D4">:                        </span><span style="color:#6A9955"># 不满足 → 染红</span></span>
+<span class="line"><span style="color:#D4D4D4">            left = mid</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> right                     </span><span style="color:#6A9955"># 第一个蓝色位置</span></span>
+<span class="line"></span></code></pre>
+<p><strong>为什么开区间 <code>(-1, n)</code> 最省心？</strong> 因为初始时 <code>left=-1</code> 是「虚拟的红」，<code>right=n</code> 是「虚拟的蓝」，天然满足循环不变量，无需纠结 <code>left</code> 到底指哪儿。</p>
+<p><strong>四种需求，一次转化：</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">需求</th><th align="left">写法</th></tr></thead><tbody><tr><td align="left">第一个 ≥ x</td><td align="left"><code>lower_bound(nums, x)</code></td></tr><tr><td align="left">第一个 > x</td><td align="left"><code>lower_bound(nums, x + 1)</code></td></tr><tr><td align="left">最后一个 &#x3C; x</td><td align="left"><code>lower_bound(nums, x) - 1</code></td></tr><tr><td align="left">最后一个 ≤ x</td><td align="left"><code>lower_bound(nums, x + 1) - 1</code></td></tr></tbody></table>
+<h4 id="332-二分答案把求最值变成猜答案">3.3.2 二分答案：把「求最值」变成「猜答案」</h4>
+<p>当问题的解有<strong>单调性</strong>（若 <code>x</code> 可行，则所有比 <code>x</code> 大/小的都可行）时，可以直接对答案二分。</p>
+<p><strong>求最小可行解</strong>（check 单调：前面 False，后面 True）：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> min_feasible</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">lo</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">hi</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">check</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    left, right = lo - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, hi + </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">   # 保证 check(left)=False, check(right)=True</span></span>
+<span class="line"><span style="color:#C586C0">    while</span><span style="color:#D4D4D4"> left + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C; right:</span></span>
+<span class="line"><span style="color:#D4D4D4">        mid = (left + right) // </span><span style="color:#B5CEA8">2</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> check(mid):</span></span>
+<span class="line"><span style="color:#D4D4D4">            right = mid            </span><span style="color:#6A9955"># check 为真 → 往小找</span></span>
+<span class="line"><span style="color:#C586C0">        else</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#D4D4D4">            left = mid</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> right                   </span><span style="color:#6A9955"># 最小的满足 check 的值</span></span>
+<span class="line"></span></code></pre>
+<p><strong>求最大可行解</strong>（check 单调：前面 True，后面 False）：只需把更新反过来，最后返回 <code>left</code>。</p>
+<blockquote>
+<p>一句话记忆：<strong>开区间写法里，check 为真时更新谁，最后就返回谁。</strong></p>
+</blockquote>
+<p><strong>例题：爱吃香蕉的珂珂（LeetCode 875）</strong></p>
+<blockquote>
+<p>求能在 <code>h</code> 小时内吃完所有香蕉的最小速度 <code>k</code>。速度越大越容易吃完，单调，直接二分答案：</p>
+</blockquote>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> minEatingSpeed</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">piles</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">h</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> check</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">k</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#6A9955">        # 速度 k 下，吃完所有香蕉需要的总小时数</span></span>
+<span class="line"><span style="color:#C586C0">        return</span><span style="color:#DCDCAA"> sum</span><span style="color:#D4D4D4">((p + k - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">) // k </span><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> p </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> piles) &#x3C;= h</span></span>
+<span class="line"><span style="color:#D4D4D4">    left, right = </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(piles) + </span><span style="color:#B5CEA8">1</span><span style="color:#6A9955">   # right 一定不可行（每堆都吃不满一口）</span></span>
+<span class="line"><span style="color:#C586C0">    while</span><span style="color:#D4D4D4"> left + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C; right:</span></span>
+<span class="line"><span style="color:#D4D4D4">        mid = (left + right) // </span><span style="color:#B5CEA8">2</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> check(mid):</span></span>
+<span class="line"><span style="color:#D4D4D4">            right = mid</span></span>
+<span class="line"><span style="color:#C586C0">        else</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#D4D4D4">            left = mid</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> right</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>注意 <code>(p + k - 1) // k</code> 是<strong>向上取整除法</strong>的经典写法。</p>
+</blockquote>
+<h3 id="34-单调栈-重点">3.4 单调栈 ⭐重点</h3>
+<p><strong>识别信号</strong>：「下一个更大/更小元素」「左侧最近比它大的」「柱状图/车队」等——凡是「找某个方向最近的满足大小关系的元素」，先想单调栈。</p>
+<p><strong>核心思想</strong>：维护一个「单调」的栈（存下标），遍历时把「没有用了」的元素弹掉，栈顶就是答案。每个元素<strong>入栈一次、出栈一次</strong>，总复杂度 O(n)。</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> next_greater_right</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">nums</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#6A9955">    # 返回 right[i]：nums[i] 右侧最近的严格大于它的下标，不存在为 len(nums)</span></span>
+<span class="line"><span style="color:#D4D4D4">    n = </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(nums)</span></span>
+<span class="line"><span style="color:#D4D4D4">    right = [n] * n</span></span>
+<span class="line"><span style="color:#D4D4D4">    st = []</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        while</span><span style="color:#D4D4D4"> st </span><span style="color:#569CD6">and</span><span style="color:#D4D4D4"> nums[st[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">]] &#x3C;= nums[i]:   </span><span style="color:#6A9955"># 想求「严格小于」改 >=</span></span>
+<span class="line"><span style="color:#D4D4D4">            st.pop()                            </span><span style="color:#6A9955"># 弹出「永远没用」的元素</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> st:</span></span>
+<span class="line"><span style="color:#D4D4D4">            right[i] = st[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#D4D4D4">        st.append(i)</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> right</span></span>
+<span class="line"></span></code></pre>
+<p><strong>例题：每日温度（LeetCode 739）</strong></p>
+<blockquote>
+<p>求每一天之后再过几天会迎来更高温度。等价于求「右侧第一个大于它的下标」。</p>
+</blockquote>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> dailyTemperatures</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">t</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    n = </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(t)</span></span>
+<span class="line"><span style="color:#D4D4D4">    ans = [</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] * n</span></span>
+<span class="line"><span style="color:#D4D4D4">    st = []</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        while</span><span style="color:#D4D4D4"> st </span><span style="color:#569CD6">and</span><span style="color:#D4D4D4"> t[st[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">]] &#x3C;= t[i]:</span></span>
+<span class="line"><span style="color:#D4D4D4">            st.pop()</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> st:</span></span>
+<span class="line"><span style="color:#D4D4D4">            ans[i] = st[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] - i</span></span>
+<span class="line"><span style="color:#D4D4D4">        st.append(i)</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> ans</span></span>
+<span class="line"></span></code></pre>
+<p><strong>记忆点</strong>：栈里存的是「还没找到答案」的元素；弹出的条件 <code>&#x3C;=</code> 还是 <code>&#x3C;</code> 决定「严格」还是「非严格」。</p>
+<h3 id="35-哈希表">3.5 哈希表</h3>
+<p><strong>识别信号</strong>：「两数之和」「是否存在」「前缀匹配」「去重计数」——需要 O(1) 查找/计数。</p>
+<p>哈希表本身不难，难在**「哈希表 + 其他技巧」的组合**：</p>
+<ul>
+<li>哈希表 + 前缀和：把「和为 target 的子数组」转化为「找前面的某个前缀和」。</li>
+<li>哈希表 + 遍历顺序：一次遍历，边查边存（如两数之和）。</li>
+<li>哈希表 + 字符串：用前缀哈希集合做「最长公共前缀」类题。</li>
+</ul>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 两数之和：一次遍历，查补数</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> twoSum</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">nums</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    seen = {}</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> i, x </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> enumerate</span><span style="color:#D4D4D4">(nums):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> target - x </span><span style="color:#569CD6">in</span><span style="color:#D4D4D4"> seen:</span></span>
+<span class="line"><span style="color:#C586C0">            return</span><span style="color:#D4D4D4"> [seen[target - x], i]</span></span>
+<span class="line"><span style="color:#D4D4D4">        seen[x] = i</span></span>
+<span class="line"></span></code></pre>
+<h3 id="36-贪心">3.6 贪心</h3>
+<p><strong>识别信号</strong>：求「最大值/最小值」，且<strong>每一步都能做出当前看起来最优、且全局也最优的选择</strong>。</p>
+<p><strong>关键</strong>：贪心不是「猜」，而是「能证明」。常见套路：</p>
+<ul>
+<li><strong>排序后贪心</strong>：先排序，再依次处理（如区间调度、摧毁小行星）。</li>
+<li><strong>增量贪心</strong>：只关注相邻关系，把「总收益」拆成可累加的小段。</li>
+</ul>
+<p><strong>例题：买卖股票的最佳时机 II（LeetCode 122）</strong></p>
+<blockquote>
+<p>可以无限次交易（但每次只持一股），求最大利润。策略：<strong>抓住每一次上涨</strong>。</p>
+</blockquote>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> maxProfit</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">prices</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#DCDCAA"> sum</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">, prices[i+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] - prices[i]) </span><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(prices)-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"></span></code></pre>
+<p><strong>为什么对？</strong> 任意策略的利润都不超过「所有上升段的高度总和」，而「相邻上涨就累加」恰好能把这个总和全部拿到手。中继下跌全部跳过。</p>
+<blockquote>
+<p><strong>贪心 vs 动态规划</strong>：当「看起来能贪心但不确定对不对」时，先想想 DP（见下节）。很多题目（如股票系列）贪心和 DP 都能做，但 DP 更普适。</p>
+</blockquote>
+<h3 id="37-动态规划-重点">3.7 动态规划 ⭐重点</h3>
+<p>DP 是算法题的分水岭。判断和建模比背模板更重要。</p>
+<h4 id="371-判断一道题是不是-dp">3.7.1 判断一道题是不是 DP</h4>
+<p><strong>口诀：求最优问方案数，阶段明显无后效，贪心不对暴力慢，十有八九是 DP。</strong></p>
+<p>具体信号：</p>
+<ol>
+<li><strong>问法</strong>：最大/最小/最长/最多、方案数（常要取模 <code>1e9+7</code>）、能否凑出/到达。</li>
+<li><strong>结构</strong>：有明显的「阶段性」（一天天、一步步、一个个物品、一棵树的子树）；决策只依赖当前状态（无后效性）。</li>
+<li><strong>陷阱</strong>：题目表面是字符串/图/数学，剥开后是 DP；「看着像贪心但贪心会错」的基本必是 DP。</li>
+</ol>
+<h4 id="372-解题四步法">3.7.2 解题四步法</h4>
+<ol>
+<li><strong>定状态</strong>：用什么变量唯一描述当前子问题？常见 <code>dp[i]</code>、<code>dp[i][j]</code>。</li>
+<li><strong>推转移</strong>：当前状态有哪些决策？先写文字递推，再翻译成代码。</li>
+<li><strong>初始化</strong>：边界值填 0 或 ±inf；计数类 DP 记得 <code>dp[0] = 1</code>。</li>
+<li><strong>优化</strong>：先保证正确，再考虑滚动数组、维度压缩。</li>
+</ol>
+<h4 id="373-核心模板按考察频率排序">3.7.3 核心模板（按考察频率排序）</h4>
+<p><strong>① 线性 DP（最高频）</strong></p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 最大子段和（连续）</span></span>
+<span class="line"><span style="color:#D4D4D4">dp = [</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] * n</span></span>
+<span class="line"><span style="color:#D4D4D4">dp[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] = a[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, n):</span></span>
+<span class="line"><span style="color:#D4D4D4">    dp[i] = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp[i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] + a[i], a[i])</span></span>
+<span class="line"><span style="color:#D4D4D4">ans = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 打家劫舍（不相邻选取最大值）</span></span>
+<span class="line"><span style="color:#D4D4D4">dp[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] = a[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#D4D4D4">dp[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(a[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">], a[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">])</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">, n):</span></span>
+<span class="line"><span style="color:#D4D4D4">    dp[i] = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp[i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">], dp[i-</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">] + a[i])</span></span>
+<span class="line"></span></code></pre>
+<p><strong>② 背包 DP（必考）—— 正序/倒序是关键</strong></p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 0-1 背包：每个物品最多选一次 → 容量倒序遍历</span></span>
+<span class="line"><span style="color:#D4D4D4">dp = [</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] * (V + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> w, v </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> items:</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> j </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(V, w - </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, -</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">        dp[j] = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp[j], dp[j - w] + v)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 完全背包：每个物品无限次 → 容量正序遍历</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> w, v </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> items:</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> j </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(w, V + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">        dp[j] = </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp[j], dp[j - w] + v)</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p><strong>记忆</strong>：0-1 背包倒序是为了「每个物品只用一次」；正序会变成无限用。</p>
+</blockquote>
+<p><strong>③ 区间 DP</strong>：枚举「区间长度 → 左端点 → 分割点」。</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 石子合并（最小值）：dp[l][r] = min(dp[l][k] + dp[k+1][r]) + 区间和</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> length </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">, n + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> l </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n - length + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">        r = l + length - </span><span style="color:#B5CEA8">1</span></span>
+<span class="line"><span style="color:#D4D4D4">        dp[l][r] = </span><span style="color:#4EC9B0">float</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'inf'</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">        for</span><span style="color:#D4D4D4"> k </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(l, r):</span></span>
+<span class="line"><span style="color:#D4D4D4">            dp[l][r] = </span><span style="color:#DCDCAA">min</span><span style="color:#D4D4D4">(dp[l][r], dp[l][k] + dp[k+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">][r] + pre[r+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] - pre[l])</span></span>
+<span class="line"></span></code></pre>
+<p><strong>④ 树形 DP</strong>：状态定义在「以 u 为根的子树」上。</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 树上最大独立集（没有上司的舞会）</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> dfs</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">u</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">parent</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    dp0[u] = </span><span style="color:#B5CEA8">0</span><span style="color:#6A9955">          # 不选 u</span></span>
+<span class="line"><span style="color:#D4D4D4">    dp1[u] = val[u]     </span><span style="color:#6A9955"># 选 u</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> v </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> adj[u]:</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> v == parent: </span><span style="color:#C586C0">continue</span></span>
+<span class="line"><span style="color:#D4D4D4">        dfs(v, u)</span></span>
+<span class="line"><span style="color:#D4D4D4">        dp0[u] += </span><span style="color:#DCDCAA">max</span><span style="color:#D4D4D4">(dp0[v], dp1[v])</span></span>
+<span class="line"><span style="color:#D4D4D4">        dp1[u] += dp0[v]</span></span>
+<span class="line"></span></code></pre>
+<p><strong>⑤ 状态压缩 DP</strong>：n 很小（≤ 20），状态是「集合」，用二进制位表示选/没选。</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># TSP：dp[mask][u] 表示访问过 mask 集合、当前在 u 的最短路径</span></span>
+<span class="line"><span style="color:#D4D4D4">dp = [[inf] * n </span><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> _ </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; n)]</span></span>
+<span class="line"><span style="color:#D4D4D4">dp[</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">][</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">] = </span><span style="color:#B5CEA8">0</span></span>
+<span class="line"><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> mask </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; n):</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> u </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> mask &#x26; (</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; u):</span></span>
+<span class="line"><span style="color:#C586C0">            for</span><span style="color:#D4D4D4"> v </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n):</span></span>
+<span class="line"><span style="color:#C586C0">                if</span><span style="color:#569CD6"> not</span><span style="color:#D4D4D4"> (mask &#x26; (</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; v)):</span></span>
+<span class="line"><span style="color:#D4D4D4">                    dp[mask | (</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; v)][v] = </span><span style="color:#DCDCAA">min</span><span style="color:#D4D4D4">(dp[mask | (</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4"> &#x3C;&#x3C; v)][v],</span></span>
+<span class="line"><span style="color:#D4D4D4">                                                 dp[mask][u] + dist[u][v])</span></span>
+<span class="line"></span></code></pre>
+<p><strong>⑥ 数位 DP</strong>：求 [L, R] 内满足条件的数字个数，用<strong>记忆化搜索</strong>写最自然。</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#DCDCAA">@lru_cache</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> dfs</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">pos</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">tight</span><span style="color:#D4D4D4">, ...):</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> pos == </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(digits):</span></span>
+<span class="line"><span style="color:#C586C0">        return</span><span style="color:#B5CEA8"> 1</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> 满足条件 </span><span style="color:#C586C0">else</span><span style="color:#B5CEA8"> 0</span></span>
+<span class="line"><span style="color:#D4D4D4">    limit = digits[pos] </span><span style="color:#C586C0">if</span><span style="color:#D4D4D4"> tight </span><span style="color:#C586C0">else</span><span style="color:#B5CEA8"> 9</span></span>
+<span class="line"><span style="color:#D4D4D4">    res = </span><span style="color:#B5CEA8">0</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> d </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(limit + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">        res += dfs(pos + </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, tight </span><span style="color:#C586C0">and</span><span style="color:#D4D4D4"> d == limit, ...)</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> res</span></span>
+<span class="line"></span></code></pre>
+<h4 id="374-记忆化搜索dp-的另一种写法">3.7.4 记忆化搜索：DP 的另一种写法</h4>
+<p>很多 DP 用「自顶向下 + 记忆化」写更直观，尤其当状态带条件时。以股票问题为例：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> functools </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> lru_cache</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> maxProfit</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">prices</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    n = </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(prices)</span></span>
+<span class="line"><span style="color:#DCDCAA">    @lru_cache</span><span style="color:#D4D4D4">(</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> dfs</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">i</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">hold</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> i &#x3C; </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#C586C0">            return</span><span style="color:#D4D4D4"> -inf </span><span style="color:#C586C0">if</span><span style="color:#D4D4D4"> hold </span><span style="color:#C586C0">else</span><span style="color:#B5CEA8"> 0</span><span style="color:#6A9955">   # 非法状态用 -inf 表示</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> hold:</span></span>
+<span class="line"><span style="color:#C586C0">            return</span><span style="color:#DCDCAA"> max</span><span style="color:#D4D4D4">(dfs(i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">True</span><span style="color:#D4D4D4">), dfs(i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">) - prices[i])  </span><span style="color:#6A9955"># 持有：不动 或 买入</span></span>
+<span class="line"><span style="color:#C586C0">        return</span><span style="color:#DCDCAA"> max</span><span style="color:#D4D4D4">(dfs(i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">), dfs(i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">True</span><span style="color:#D4D4D4">) + prices[i])      </span><span style="color:#6A9955"># 不持有：不动 或 卖出</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> dfs(n-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>技巧：<strong>用 <code>-inf</code> 表示「非法状态」</strong>，转移时 <code>max</code> 会自动排除它。</p>
+</blockquote>
+<h3 id="38-深度优先搜索dfs与回溯">3.8 深度优先搜索（DFS）与回溯</h3>
+<p><strong>识别信号</strong>：遍历所有可能解（排列、组合、子集）、找所有路径、棋盘问题、需要「尝试-撤销」的场景。</p>
+<h4 id="dfs-本质">DFS 本质</h4>
+<p>DFS = 用<strong>栈</strong>驱动的纵深遍历。「不撞南墙不回头」，走到尽头再回溯。树的递归遍历是它的最小原型：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> preorder</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#569CD6"> not</span><span style="color:#D4D4D4"> root: </span><span style="color:#C586C0">return</span></span>
+<span class="line"><span style="color:#DCDCAA">    print</span><span style="color:#D4D4D4">(root.val)</span></span>
+<span class="line"><span style="color:#D4D4D4">    preorder(root.left)</span></span>
+<span class="line"><span style="color:#D4D4D4">    preorder(root.right)</span></span>
+<span class="line"></span></code></pre>
+<p>图遍历需要 <code>visited</code> 防止死循环；无向图还要传 <code>parent</code> 避免「回到父亲」造成假环。</p>
+<h4 id="回溯三要素与模板">回溯三要素与模板</h4>
+<p>任何回溯题，回答三个问题即可建模：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">要素</th><th align="left">含义</th><th align="left">例子（全排列）</th></tr></thead><tbody><tr><td align="left"><strong>路径 path</strong></td><td align="left">已经做出的选择</td><td align="left"><code>path</code> 数组</td></tr><tr><td align="left"><strong>选择列表</strong></td><td align="left">当前可选的合法选项</td><td align="left">尚未用过的数字</td></tr><tr><td align="left"><strong>结束条件</strong></td><td align="left">何时构成完整解</td><td align="left"><code>len(path) == len(nums)</code></td></tr></tbody></table>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> backtrack</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">路径</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">选择列表</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> 满足结束条件:</span></span>
+<span class="line"><span style="color:#D4D4D4">        收集结果(路径)        </span><span style="color:#6A9955"># 注意 path[:] 复制</span></span>
+<span class="line"><span style="color:#C586C0">        return</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> 选择 </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> 选择列表:</span></span>
+<span class="line"><span style="color:#D4D4D4">        做选择</span></span>
+<span class="line"><span style="color:#D4D4D4">        backtrack(路径, 新的选择列表)</span></span>
+<span class="line"><span style="color:#D4D4D4">        撤销选择              </span><span style="color:#6A9955"># 回溯！</span></span>
+<span class="line"></span></code></pre>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 全排列</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> permute</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">nums</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    res = []</span></span>
+<span class="line"><span style="color:#D4D4D4">    used = [</span><span style="color:#569CD6">False</span><span style="color:#D4D4D4">] * </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(nums)</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> dfs</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">path</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#DCDCAA"> len</span><span style="color:#D4D4D4">(path) == </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(nums):</span></span>
+<span class="line"><span style="color:#D4D4D4">            res.append(path[:])</span></span>
+<span class="line"><span style="color:#C586C0">            return</span></span>
+<span class="line"><span style="color:#C586C0">        for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(nums)):</span></span>
+<span class="line"><span style="color:#C586C0">            if</span><span style="color:#569CD6"> not</span><span style="color:#D4D4D4"> used[i]:</span></span>
+<span class="line"><span style="color:#D4D4D4">                used[i] = </span><span style="color:#569CD6">True</span></span>
+<span class="line"><span style="color:#D4D4D4">                path.append(nums[i])</span></span>
+<span class="line"><span style="color:#D4D4D4">                dfs(path)</span></span>
+<span class="line"><span style="color:#D4D4D4">                path.pop()          </span><span style="color:#6A9955"># 撤销</span></span>
+<span class="line"><span style="color:#D4D4D4">                used[i] = </span><span style="color:#569CD6">False</span><span style="color:#6A9955">     # 撤销</span></span>
+<span class="line"><span style="color:#D4D4D4">    dfs([])</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> res</span></span>
+<span class="line"></span></code></pre>
+<h4 id="剪枝回溯的灵魂">剪枝：回溯的灵魂</h4>
+<p>裸回溯是指数级，必须剪枝：</p>
+<ol>
+<li><strong>可行性剪枝</strong>：当前状态已不可能满足条件，立即 return（N 皇后冲突）。</li>
+<li><strong>最优性剪枝</strong>：当前代价已超过已知最优，不再深入。</li>
+<li><strong>记忆化剪枝</strong>：用备忘录记录已算状态（爬楼梯 → 记忆化 → 就是 DP）。</li>
+<li><strong>顺序剪枝</strong>：排序让搜索尽早命中/触发剪枝。</li>
+</ol>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#D4D4D4">memo = {}</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> fib</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">n</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> n &#x3C;= </span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">: </span><span style="color:#C586C0">return</span><span style="color:#D4D4D4"> n</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> n </span><span style="color:#569CD6">not</span><span style="color:#569CD6"> in</span><span style="color:#D4D4D4"> memo:</span></span>
+<span class="line"><span style="color:#D4D4D4">        memo[n] = fib(n-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">) + fib(n-</span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> memo[n]</span></span>
+<span class="line"></span></code></pre>
+<h4 id="dfs-vs-bfs-怎么选">DFS vs BFS 怎么选</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">特性</th><th align="left">DFS</th><th align="left">BFS</th></tr></thead><tbody><tr><td align="left">数据结构</td><td align="left">栈（递归/显式）</td><td align="left">队列</td></tr><tr><td align="left">路径性质</td><td align="left">不一定最短</td><td align="left">无权图必最短</td></tr><tr><td align="left">适用</td><td align="left">回溯、所有解、连通性</td><td align="left">最短路、层级遍历、扩散</td></tr></tbody></table>
+<h3 id="39-网格图-dfs--bfs">3.9 网格图 DFS / BFS</h3>
+<p>二维网格是「图」的特例，方向固定为「上下左右」。递归入口是某个格子，边界是「出界/障碍/已访问」。</p>
+<p><strong>DFS（连通块）</strong>：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> num_islands</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">grid</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    m, n = </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(grid), </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(grid[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">])</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> dfs</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">i</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">j</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#D4D4D4"> i &#x3C; </span><span style="color:#B5CEA8">0</span><span style="color:#569CD6"> or</span><span style="color:#D4D4D4"> i >= m </span><span style="color:#569CD6">or</span><span style="color:#D4D4D4"> j &#x3C; </span><span style="color:#B5CEA8">0</span><span style="color:#569CD6"> or</span><span style="color:#D4D4D4"> j >= n </span><span style="color:#569CD6">or</span><span style="color:#D4D4D4"> grid[i][j] != </span><span style="color:#CE9178">'1'</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#C586C0">            return</span></span>
+<span class="line"><span style="color:#D4D4D4">        grid[i][j] = </span><span style="color:#CE9178">'0'</span><span style="color:#6A9955">    # 标记已访问（就地淹没，省 visited 数组）</span></span>
+<span class="line"><span style="color:#C586C0">        for</span><span style="color:#D4D4D4"> x, y </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> (i, j-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">), (i, j+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">), (i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, j), (i+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, j):</span></span>
+<span class="line"><span style="color:#D4D4D4">            dfs(x, y)</span></span>
+<span class="line"><span style="color:#D4D4D4">    ans = </span><span style="color:#B5CEA8">0</span></span>
+<span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> i </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(m):</span></span>
+<span class="line"><span style="color:#C586C0">        for</span><span style="color:#D4D4D4"> j </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(n):</span></span>
+<span class="line"><span style="color:#C586C0">            if</span><span style="color:#D4D4D4"> grid[i][j] == </span><span style="color:#CE9178">'1'</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#D4D4D4">                dfs(i, j)</span></span>
+<span class="line"><span style="color:#D4D4D4">                ans += </span><span style="color:#B5CEA8">1</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> ans</span></span>
+<span class="line"></span></code></pre>
+<p><strong>BFS（最短路）</strong>：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#C586C0">from</span><span style="color:#D4D4D4"> collections </span><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> deque</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> bfs_shortest</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">grid</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">sx</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">sy</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    m, n = </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(grid), </span><span style="color:#DCDCAA">len</span><span style="color:#D4D4D4">(grid[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">])</span></span>
+<span class="line"><span style="color:#D4D4D4">    dis = [[-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">] * n </span><span style="color:#C586C0">for</span><span style="color:#D4D4D4"> _ </span><span style="color:#C586C0">in</span><span style="color:#DCDCAA"> range</span><span style="color:#D4D4D4">(m)]</span></span>
+<span class="line"><span style="color:#D4D4D4">    dis[sx][sy] = </span><span style="color:#B5CEA8">0</span></span>
+<span class="line"><span style="color:#D4D4D4">    q = deque([(sx, sy)])</span></span>
+<span class="line"><span style="color:#C586C0">    while</span><span style="color:#D4D4D4"> q:</span></span>
+<span class="line"><span style="color:#D4D4D4">        i, j = q.popleft()</span></span>
+<span class="line"><span style="color:#C586C0">        for</span><span style="color:#D4D4D4"> x, y </span><span style="color:#C586C0">in</span><span style="color:#D4D4D4"> (i, j-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">), (i, j+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">), (i-</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, j), (i+</span><span style="color:#B5CEA8">1</span><span style="color:#D4D4D4">, j):</span></span>
+<span class="line"><span style="color:#C586C0">            if</span><span style="color:#B5CEA8"> 0</span><span style="color:#D4D4D4"> &#x3C;= x &#x3C; m </span><span style="color:#569CD6">and</span><span style="color:#B5CEA8"> 0</span><span style="color:#D4D4D4"> &#x3C;= y &#x3C; n </span><span style="color:#569CD6">and</span><span style="color:#D4D4D4"> grid[x][y] != </span><span style="color:#CE9178">'#'</span><span style="color:#569CD6"> and</span><span style="color:#D4D4D4"> dis[x][y] &#x3C; </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#D4D4D4">                dis[x][y] = dis[i][j] + </span><span style="color:#B5CEA8">1</span></span>
+<span class="line"><span style="color:#D4D4D4">                q.append((x, y))</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> dis</span></span>
+<span class="line"></span></code></pre>
+<blockquote>
+<p>两个模板共用同一个方向元组写法 <code>(i, j-1), (i, j+1), (i-1, j), (i+1, j)</code>，可背下来。</p>
+</blockquote>
+<h3 id="310-链表">3.10 链表</h3>
+<p>链表在 Python 中需要手写节点：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#569CD6">class</span><span style="color:#4EC9B0"> ListNode</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> __init__</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">val</span><span style="color:#D4D4D4">=</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">next</span><span style="color:#D4D4D4">=</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.val = val</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.next = </span><span style="color:#DCDCAA">next</span></span>
+<span class="line"></span></code></pre>
+<p>必背的四个操作：</p>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 反转链表</span></span>
+<span class="line"><span style="color:#569CD6">def</span><span style="color:#DCDCAA"> reverse</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">head</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#D4D4D4">    prev, cur = </span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">, head</span></span>
+<span class="line"><span style="color:#C586C0">    while</span><span style="color:#D4D4D4"> cur:</span></span>
+<span class="line"><span style="color:#D4D4D4">        nxt = cur.next</span></span>
+<span class="line"><span style="color:#D4D4D4">        cur.next = prev</span></span>
+<span class="line"><span style="color:#D4D4D4">        prev = cur</span></span>
+<span class="line"><span style="color:#D4D4D4">        cur = nxt</span></span>
+<span class="line"><span style="color:#C586C0">    return</span><span style="color:#D4D4D4"> prev</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 快慢指针找中点（快指针走两步，慢指针走一步）</span></span>
+<span class="line"><span style="color:#D4D4D4">slow = fast = head</span></span>
+<span class="line"><span style="color:#C586C0">while</span><span style="color:#D4D4D4"> fast </span><span style="color:#569CD6">and</span><span style="color:#D4D4D4"> fast.next:</span></span>
+<span class="line"><span style="color:#D4D4D4">    slow = slow.next</span></span>
+<span class="line"><span style="color:#D4D4D4">    fast = fast.next.next</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 哑节点（头节点可能被改时，统一边界处理）</span></span>
+<span class="line"><span style="color:#D4D4D4">dummy = ListNode(</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">, head)</span></span>
+<span class="line"><span style="color:#D4D4D4">cur = dummy</span></span>
+<span class="line"><span style="color:#6A9955"># ... 操作 ...</span></span>
+<span class="line"><span style="color:#C586C0">return</span><span style="color:#D4D4D4"> dummy.next</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955"># 环检测：快慢指针相遇则有环；相遇后一头回起点同步走，再相遇即环入口</span></span>
+<span class="line"></span></code></pre>
+<p><strong>关键心法</strong>：链表操作前，先「保存下一个节点 <code>nxt</code>」，否则容易断链。</p>
+<h3 id="311-图论补充">3.11 图论（补充）</h3>
+<p>工作区笔记主要聚焦 DFS，这里补上几个必会的图论高频考点：</p>
+<ul>
+<li><strong>拓扑排序</strong>：有依赖关系（课程表）→ 用「入度 + 队列」或 DFS 后序逆序。</li>
+<li><strong>最短路</strong>：无权图用 BFS；带权图用 Dijkstra（<code>heapq</code> 实现）；负权用 Bellman-Ford/SPFA。</li>
+<li><strong>并查集</strong>：连通性、判环、等价关系 → 路径压缩 + 按秩合并。</li>
+</ul>
+<pre class="astro-code dark-plus" style="background-color:#1E1E1E;color:#D4D4D4; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A9955"># 并查集模板</span></span>
+<span class="line"><span style="color:#569CD6">class</span><span style="color:#4EC9B0"> DSU</span><span style="color:#D4D4D4">:</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> __init__</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">n</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.p = </span><span style="color:#4EC9B0">list</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">range</span><span style="color:#D4D4D4">(n))</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> find</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">x</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#C586C0">        if</span><span style="color:#569CD6"> self</span><span style="color:#D4D4D4">.p[x] != x:</span></span>
+<span class="line"><span style="color:#569CD6">            self</span><span style="color:#D4D4D4">.p[x] = </span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.find(</span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.p[x])   </span><span style="color:#6A9955"># 路径压缩</span></span>
+<span class="line"><span style="color:#C586C0">        return</span><span style="color:#569CD6"> self</span><span style="color:#D4D4D4">.p[x]</span></span>
+<span class="line"><span style="color:#569CD6">    def</span><span style="color:#DCDCAA"> union</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">self</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">a</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">b</span><span style="color:#D4D4D4">):</span></span>
+<span class="line"><span style="color:#569CD6">        self</span><span style="color:#D4D4D4">.p[</span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.find(a)] = </span><span style="color:#569CD6">self</span><span style="color:#D4D4D4">.find(b)</span></span>
+<span class="line"></span></code></pre>
+<hr>
+<h2 id="四刷题平台横向对比">四、刷题平台横向对比</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">平台</th><th align="left">定位</th><th align="left">优点</th><th align="left">缺点</th><th align="left">适合谁</th></tr></thead><tbody><tr><td align="left"><strong>LeetCode（力扣）</strong></td><td align="left">面试导向</td><td align="left">题量大、题解/讨论区极其丰富、每日一题、难度分级清晰、内置 <code>sortedcontainers</code></td><td align="left">偏面试风格，算法竞赛氛围弱，困难题质量良莠不齐</td><td align="left">求职面试、打基础</td></tr><tr><td align="left"><strong>洛谷 (Luogu)</strong></td><td align="left">竞赛/OI 导向</td><td align="left">算法标签完善、难度系数（颜色）直观、蓝桥杯真题齐全、海量题单</td><td align="left">界面偏竞赛，面试题少，部分题解质量参差</td><td align="left">蓝桥杯、CSP、国内竞赛</td></tr><tr><td align="left"><strong>Codeforces</strong></td><td align="left">全球算法竞赛</td><td align="left">题目思维性强、新颖，rating 体系清晰，赛后 editorial 权威，赛制分层</td><td align="left">英文、现场赛有压力、构造/交互题多、无中文</td><td align="left">提升思维、冲 rating</td></tr><tr><td align="left"><strong>AtCoder</strong></td><td align="left">日本算法竞赛</td><td align="left">题目质量极高、题面严谨、ABC/ARC/AGC 分层清晰、editorial 详细、对 Python 友好</td><td align="left">英文/日文、现场赛制</td><td align="left">打比赛、练高质量题</td></tr><tr><td align="left"><strong>牛客网</strong></td><td align="left">校招笔试</td><td align="left">企业笔试真题多、模拟笔试、榜单</td><td align="left">题解质量一般、界面略杂</td><td align="left">校招笔试备考</td></tr><tr><td align="left"><strong>蓝桥杯</strong></td><td align="left">国内赛事</td><td align="left">题目贴近生活场景、模板化、Python 友好</td><td align="left">难度上限不高、风格偏「套模板」</td><td align="left">拿奖、保研加分</td></tr></tbody></table>
+<p><strong>搭配建议：</strong></p>
+<ul>
+<li><strong>求职党</strong>：LeetCode 为主，按「剑指 Offer + 热题 100」刷，辅以牛客笔试真题。</li>
+<li><strong>竞赛党</strong>：洛谷刷蓝桥杯真题打底，AtCoder/Codeforces 打比赛练思维、补题。</li>
+<li><strong>两者兼顾</strong>：LeetCode 练「模板熟练度」，AtCoder ABC 练「灵活运用」，每周固定打一场比赛。</li>
+</ul>
+<hr>
+<h2 id="五刷题方法论">五、刷题方法论</h2>
+<h3 id="51-新手路线0--能过面试">5.1 新手路线（0 → 能过面试）</h3>
+<ol>
+<li><strong>过语言关</strong>：把本文第二章的工具箱代码亲手敲一遍。</li>
+<li><strong>按标签刷</strong>：数组 → 哈希表 → 字符串 → 排序 → 双指针 → 前缀和。</li>
+<li><strong>三板斧</strong>：熟练掌握「双指针 + 前缀和 + 哈希表」，能解决大量简单/中等题。</li>
+<li><strong>攻二分</strong>：用<a href="#331-%E7%BA%A2%E8%93%9D%E6%9F%93%E8%89%B2%E6%B3%95%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%90%83%E9%80%8F%E6%89%80%E6%9C%89%E4%BA%8C%E5%88%86">红蓝染色法</a>写 10 道二分，做到一次 AC 无死循环。</li>
+<li><strong>栈与队列</strong>：单调栈、BFS。</li>
+<li><strong>递归与回溯</strong>：树遍历 → 全排列/组合/子集 → 剪枝。</li>
+<li><strong>动态规划</strong>：先线性 DP 和背包，再区间/树形。</li>
+</ol>
+<h3 id="52-进阶路线老手突破">5.2 进阶路线（老手突破）</h3>
+<ol>
+<li><strong>专题攻坚</strong>：单调栈、区间 DP、树形 DP、状压 DP、数位 DP、图论（拓扑/最短路/并查集）。</li>
+<li><strong>限时训练</strong>：每题限 20–30 分钟，模拟真实考试/面试的压力。</li>
+<li><strong>打比赛补题</strong>：AtCoder ABC / Codeforces Div.3 起步，赛后必补「没做出来但接近」的题。</li>
+<li><strong>写题解笔记</strong>：像本仓库一样，把每道题的「识别信号 + 思路 + 模板 + 易错点」沉淀下来。<strong>写笔记是逼自己讲清楚，讲清楚才是真会。</strong></li>
+</ol>
+<h3 id="53-复盘方法论比多刷更重要">5.3 复盘方法论（比多刷更重要）</h3>
+<p>拿到一道没做出来的题，按这个顺序：</p>
+<ol>
+<li>先自己想 15 分钟（建立「痛苦记忆」，才记得牢）。</li>
+<li>看题解，但只看「思路」，不看代码；自己把代码写出来。</li>
+<li>反问三个问题：
+<ul>
+<li>这道题属于哪个题型？识别信号是什么？</li>
+<li>我卡在哪一步？是没识别题型，还是不会转移/边界？</li>
+<li>下次看到什么关键词能立刻想到这个解法？</li>
+</ul>
+</li>
+<li>记一条笔记，写「一句话总结」。</li>
+</ol>
+<h3 id="54-python-刷题高频易错点清单">5.4 Python 刷题高频易错点清单</h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> <code>path[:]</code> 复制路径，<code>[[False]*n for _ in range(m)]</code> 建二维数组。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 0-1 背包倒序，完全背包正序，别搞反。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 求最大初始化 <code>-inf</code>，求最小初始化 <code>inf</code>，计数 <code>dp[0]=1</code>。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 计数类 DP 每步取模。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 用 <code>deque</code> 做 BFS，别用 <code>list.pop(0)</code>。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 深递归记得 <code>sys.setrecursionlimit</code>。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 回溯时「做选择」和「撤销选择」必须成对。</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>heapq</code> 是小根堆，要大根堆存负值。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 数组长度多开 1–2 格，避免越界。</li>
+<li class="task-list-item"><input type="checkbox" disabled> 答案不一定是 <code>dp[n]</code>，有时是 <code>max(dp)</code>。</li>
+</ul>
+<hr>
+<h2 id="六结语">六、结语</h2>
+<p>算法刷题的本质，不是记住几百道题的答案，而是<strong>建立「识别题型 → 套用思维模型 → 手写模板」的条件反射</strong>。</p>
+<ul>
+<li><strong>新手</strong>：先把「三板斧」（双指针、前缀和、哈希）+ 二分 + 回溯 + 线性/背包 DP 练到肌肉记忆。</li>
+<li><strong>老手</strong>：用单调栈、区间/树形/状压/数位 DP、图论补齐拼图，再通过比赛补题锻炼「陌生题的现场建模能力」。</li>
+<li><strong>所有人</strong>：写题解笔记。<strong>输入多少都不如输出一次。</strong></li>
+</ul>
+<p>最后送你一句我很喜欢的话：</p>
+<blockquote>
+<p><strong>刷题不是目的，构建你的「算法知识体系」才是。</strong> 每做一道题，都往这个体系里挂一个钩子；钩子越密，你解题时能「钓」上来的思路就越多。</p>
+</blockquote>
+<p>祝刷题愉快，AC 不断。 🚀</p> </div> <section id="giscus-comments" aria-label="评论区" data-astro-cid-an2nl7ar> <h2 class="comment-title" data-astro-cid-an2nl7ar>评论区</h2> <div class="giscus" data-astro-cid-an2nl7ar></div> <script src="https://giscus.app/client.js" data-repo="CGmoke/CGmoke.github.io" data-repo-id="R_kgDOUSY9Ag" data-category="Announcements" data-category-id="DIC_kwDOUSY9As4DFcs4" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="zh-CN" crossorigin="anonymous" async></script> </section>   <div class="mt-8"> <section class="related-body markdown-width font-monda break-words mt-5 leading-7 font-normal text-base overflow-x-hidden" data-astro-cid-2oq4tqwl> <div class="relative overflow-hidden" data-astro-cid-2oq4tqwl> <div data-astro-cid-2oq4tqwl> <ul class="grid mobile-articles gap-4 p-0 m-0 list-none" data-astro-cid-2oq4tqwl> <li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/linux-study-notes" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/Linux-study-notes.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> Linux学习笔记 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> Linux学习笔记 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/天轶2.5迎宾机器人开发实录" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/天轶_greeting.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> 天轶2.5迎宾机器人开发实录 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 一个 ROS 2 Jazzy 的实机迎宾机器人项目，从需求评审、接口冻结， 到实机流式关节控制的完整开发记录。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_YOLO_CLASS_CONTRACT" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/Yolo-Class-Contract.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> best.pt 推理全是 unknown：自定义分割权重的类别契约与 33 项自检 </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> 拿到 best.pt 接进视觉管线，最危险的不是报错，而是类别名与代码预设不一致时按索引硬解，把一类物体静默标成另一类。本文用 33 项离线自检、30 帧 56.3 fps 的占位基线，复盘类别名对齐、权重体检与缺依赖降级的完整做法。 </div> </a> </li><li class="list-item dark:hover:bg-lightGray w-auto transition-colors duration-200 rounded overflow-hidden bg-frostedGlass dark:bg-markerShadow" data-astro-cid-2oq4tqwl> <a class="item-article block" href="/coding/BLOG_RAGU_VLA" data-astro-cid-2oq4tqwl> <picture class="thumbnail list-item block w-full h-22 opacity-90 bg-module-bg-darker-2 transition-all duration-100" data-astro-cid-2oq4tqwl> <img class="w-full h-full object-cover object-center" src="/cover/RAGu-VLA.jpg" alt="" loading="lazy" decoding="async" data-astro-cid-2oq4tqwl> </picture> <div class="title defaultColor dark:text-snowfallWhite" data-astro-cid-2oq4tqwl> RAGu 论文解读：检索增强让 VLA 零样本适配，真实机器人成功率 20%→80% </div> <div class=" defaultColor description dark:text-secondary  w-full px-2 transition-colors duration-100 overflow-hidden overflow-ellipsis whitespace-nowrap" data-astro-cid-2oq4tqwl> RAGu（arXiv 2611.10894）把检索增强从语言模型搬到机器人 VLA：域外轨迹翘曲 + 策略感知检索 + 能量场引导去噪，不训练不扩上下文，真实机器人成功率从 20% 提到 80%。 </div> </a> </li> </ul> </div> </div> </section>  </div>   </div> </main> <aside class="hidden xl:block w-64 shrink-0 sticky top-0 h-screen z-20 pl-1 pr-2 pt-28 overflow-y-auto desktop-only"> <div class="anchor catalogue w-full"> <div><div class="anchor sticky-module fixed sm:px-10 anchor-catalogue lg:inline-block w-60 catalogue" data-pagefind-ignore data-astro-cid-obewoz47><button class="header" title="高高山上走" data-pagefind-ignore data-astro-cid-obewoz47><div class="title truncate" data-astro-cid-obewoz47>Python算法刷题全攻略</div><div class="read" data-pagefind-ignore data-astro-cid-obewoz47>中文，共 6491 字，需阅读 33 分钟</div></button><ol class="catalogue " data-pagefind-ignore data-astro-cid-obewoz47><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#python-算法刷题全攻略从入门到进阶的实战方法论" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-1" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>Python 算法刷题全攻略：从入门到进阶的实战方法论</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#目录" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>目录</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#一为什么用-python-刷题" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>一、为什么用 Python 刷题</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#二python-刷题工具箱" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>二、Python 刷题工具箱</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#21-内置数据结构速查" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.1 内置数据结构速查</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#list--万能序列" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>list —— 万能序列</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#dict--哈希表时间换空间的核心" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>dict —— 哈希表，时间换空间的核心</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#set--去重与快速查找" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>set —— 去重与快速查找</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#字符串" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>字符串</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#22-collections-模块--竞赛三件套" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.2 collections 模块 —— 竞赛三件套</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#deque--bfs-的标配队列" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>deque —— BFS 的标配队列</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#counter--一键计数" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>Counter —— 一键计数</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#defaultdict--免去判键" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>defaultdict —— 免去判键</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#ordereddict--手写-lru-缓存" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>OrderedDict —— 手写 LRU 缓存</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#23-heapq--堆优先队列" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.3 heapq —— 堆（优先队列）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#24-bisect--二分查找的内置实现" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.4 bisect —— 二分查找的内置实现</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#25-functools--记忆化搜索的开关" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.5 functools —— 记忆化搜索的开关</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#26-itertools--排列组合与累加" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.6 itertools —— 排列组合与累加</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#27-math--数论常用" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.7 math —— 数论常用</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#28-排序技巧" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.8 排序技巧</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#29-位运算速查" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.9 位运算速查</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#210-输入输出与递归优化竞赛必配" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.10 输入输出与递归优化（竞赛必配）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#211-第三方神器-sortedcontainers" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>2.11 第三方神器 sortedcontainers</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#三高频题型与考点" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>三、高频题型与考点</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#31-数组与双指针--在线枚举" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.1 数组与双指针 / 在线枚举</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#32-前缀和与差分" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.2 前缀和与差分</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#33-二分查找与二分答案-重点" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.3 二分查找与二分答案 ⭐重点</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#331-红蓝染色法一个模型吃透所有二分" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.3.1 红蓝染色法：一个模型吃透所有二分</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#332-二分答案把求最值变成猜答案" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.3.2 二分答案：把「求最值」变成「猜答案」</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#34-单调栈-重点" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.4 单调栈 ⭐重点</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#35-哈希表" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.5 哈希表</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#36-贪心" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.6 贪心</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#37-动态规划-重点" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.7 动态规划 ⭐重点</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#371-判断一道题是不是-dp" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.7.1 判断一道题是不是 DP</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#372-解题四步法" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.7.2 解题四步法</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#373-核心模板按考察频率排序" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.7.3 核心模板（按考察频率排序）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#374-记忆化搜索dp-的另一种写法" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.7.4 记忆化搜索：DP 的另一种写法</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#38-深度优先搜索dfs与回溯" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.8 深度优先搜索（DFS）与回溯</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#dfs-本质" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>DFS 本质</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#回溯三要素与模板" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>回溯三要素与模板</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#剪枝回溯的灵魂" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>剪枝：回溯的灵魂</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#dfs-vs-bfs-怎么选" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-4" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>DFS vs BFS 怎么选</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#39-网格图-dfs--bfs" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.9 网格图 DFS / BFS</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#310-链表" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.10 链表</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#311-图论补充" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>3.11 图论（补充）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#四刷题平台横向对比" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>四、刷题平台横向对比</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#五刷题方法论" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>五、刷题方法论</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#51-新手路线0--能过面试" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.1 新手路线（0 → 能过面试）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#52-进阶路线老手突破" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.2 进阶路线（老手突破）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#53-复盘方法论比多刷更重要" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.3 复盘方法论（比多刷更重要）</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 ml-4" href="#54-python-刷题高频易错点清单" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-3" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>5.4 Python 刷题高频易错点清单</span></a></li><li data-astro-cid-obewoz47><a class="toc-link text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-sm mb-2 " href="#六结语" data-astro-cid-obewoz47><i class="toc-icon iconfont icon-h-2" data-astro-cid-obewoz47></i><span class="truncated-title text" data-astro-cid-obewoz47>六、结语</span></a></li></ol></div></div> </div> </aside> </div> </div> </div>   <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>    <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M18 15l-6-6-6 6"></path> </svg> </button>  </body></html>
