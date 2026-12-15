@@ -38,10 +38,10 @@ $ npm run preview
 
 | 路由 | 说明 |
 | --- | --- |
-| `/` | 首页：活动日历（置顶）→ 近期动态统计 → 近期规划 Roadmap → 近期文章 |
-| `/article` | 文章归档：统一列出三大分类，支持搜索、按年份/标签/分类筛选 |
+| `/` | 首页：最新文章、近期规划和活动日历 |
+| `/article` | 文章归档：关键词搜索、标签筛选，支持列表与网格视图 |
 | `/subscribe` | 订阅中心：RSS 订阅说明与平台链接 |
-| `/aboutme` | 关于我：GitHub Profile 风格个人主页 |
+| `/aboutme` | 关于我：个人简介、项目与计划、最近发布和平台链接 |
 | `/rss.xml` | RSS 订阅源 |
 
 ## 如何发布一篇文章
@@ -71,7 +71,7 @@ label:
 description:
   - 一句话摘要，会展示在文章列表中
 image:
-  - /ogImage.jpg
+  - /cover/ogImage.jpg
 ---
 
 正文使用 Markdown 书写，支持代码高亮、标题锚点与目录（需二级及以上标题）。
@@ -109,12 +109,12 @@ image:
 
 其它位置：
 
-- **头像**：`src/config.ts` 的 `avatar` 字段（用于日历展板）；侧栏头像在 `src/layouts/Home.astro` 顶部的 `avatar` 变量
+- **头像**：`src/config.ts` 的 `avatar` 字段（用于日历展板和关于页）
 - **关于我** 页内容：`src/pages/aboutme.astro`（简介、项目卡片、近期动态、联系方式）
 - **订阅中心**：`src/pages/subscribe.astro`
 - **部署域名**：修改 `astro.config.mjs` 中的 `site` 字段
 - **首页贡献日历（可选）**：在部署环境变量中配置 `PUBLIC_GITHUB_TOKEN`（需 `read:user` 权限）后，首页日历会展示你的 GitHub 贡献；不配置也能正常显示文章动态
-- **站点默认分享图**：`public/ogImage.jpg`（当前为 GitHub 头像）
+- **站点默认分享图**：`public/cover/ogImage.jpg`
 
 ## 目录结构速览
 
@@ -127,9 +127,8 @@ src/
 ├─ components/          # UI 组件
 │  ├─ vue/ActivityCalendar.vue  # GitHub 风格活动日历（年/月切换、悬停提示、平台展板）
 │  ├─ Roadmap.astro             # 首页「近期规划」卡片
-│  ├─ TOC.astro                 # 文章目录
 │  ├─ PageFind.astro            # 全文搜索（构建时生成索引）
-│  └─ ...                       # 文章列表、主题切换、星空背景等
+│  └─ ...                       # 文章列表、主题切换等；文章目录在 layouts/Post.astro
 ├─ server/getters/      # 文章与 GitHub 数据读取
 ├─ utils/               # 工具（日期格式化、阅读时长 remark 插件）
 └─ style/               # 全局样式

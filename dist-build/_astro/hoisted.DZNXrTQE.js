@@ -1,1 +1,0 @@
-import"./hoisted.fLK5ZHPR.js";function t(){const s=document.documentElement.classList.contains("dark")?"dark":"light",e=document.querySelector("iframe.giscus-frame");e&&e.contentWindow.postMessage({giscus:{setConfig:{theme:s}}},"https://giscus.app")}document.addEventListener("astro:page-load",()=>{t(),document.addEventListener("theme-change",t)});

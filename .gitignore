@@ -9,6 +9,7 @@ node_modules/
 
 # Build output (Astro / Pagefind)
 dist/
+dist-build/
 .astro/
 
 # Logs

@@ -222,6 +222,7 @@ sudo chown -R <user>:<user> ~
 
 站内：
 
+- [Linux 学习笔记](/coding/linux-study-notes/) —— 常用命令与文件系统基础
 - [Isaac Sim 接触判定踩坑](/coding/BLOG_ISAACSIM_CONTACT/) —— 同一套开发机上的 Docker CDI 与驱动兼容排查
 
 官方文档（2026-11-27 核对）：

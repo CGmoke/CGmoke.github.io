@@ -12,9 +12,6 @@
       try { localStorage.setItem('theme', newTheme) } catch {}
     }
 
-    window.__setTheme = setTheme
-    window.__getTheme = getTheme
-
     setTheme(getTheme())
     document.addEventListener('astro:after-swap', () => setTheme(getTheme()))
 
