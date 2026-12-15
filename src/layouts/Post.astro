@@ -1,57 +1,50 @@
 ---
-import Home from '../layouts/Home.astro'
-import ListRelatedPosts from '@/components/ListRelatedPosts'
-import TOC from '@/components/TOC'
+import Home from './Home.astro'
 import Giscus from '@/components/Giscus'
-import BaseLayout from './BaseLayout.astro'
-import dayjs from 'dayjs'
-import config from '../config'
-
-const { frontmatter, headings } = Astro.props
-
-const codingPosts = await Astro.glob('../pages/coding/*.md')
-let blogPosts: { frontmatter: any }[] = []
-try {
-  blogPosts = await Astro.glob('../pages/blog/*.md')
-} catch {
-  blogPosts = []
-}
-let reship: { frontmatter: any }[] = []
-try {
-  reship = await Astro.glob('../pages/reship/*.md')
-} catch {
-  // reship 目录为空时不抛错
-  reship = []
-}
-const posts = [...codingPosts, ...blogPosts, ...reship]
-
-const filteredPosts = posts.filter((post) => post.frontmatter.categories.join(',') === frontmatter.categories.join(',') && post.frontmatter.title !== frontmatter.title)
-
-// random
-filteredPosts.sort(() => Math.random() - 0.5)
-const relatedPosts = filteredPosts.slice(0, 4)
+import Recent from '@/components/Recent'
+import { getPosts } from '@/server/getters/posts'
+import type { MarkdownHeading } from 'astro'
+const { frontmatter } = Astro.props
+const headings: MarkdownHeading[] = Astro.props.headings
+const sections = headings.filter(heading => heading.depth > 1 && heading.depth <= 3 && heading.text)
+const posts = await getPosts()
+const post = posts.find(entry => entry.title === frontmatter.title)!
+const related = posts.filter(entry => entry.url !== post.url)
+  .sort((left, right) => Number(right.topic === post.topic) - Number(left.topic === post.topic)).slice(0, 3)
 ---
-
-<BaseLayout title={`${frontmatter.title} | ${config.title}`} ogType="article" ogDescription={frontmatter.ogDescription} ogImage={frontmatter.ogImage}>
-  <Home title={`${frontmatter.title}`}>
-    <div id="markdown-body" class="markdown-body markdown-width surface-card surface-card--static p-6 dark:text-snowfallWhite">
-      <h1>{frontmatter.title}</h1>
-      <div class="text-slate-500 dark:text-slate-400 text-sm mt-2 mb-6 flex flex-wrap items-center gap-3">
-        <span class="inline-flex items-center gap-1">
-          <i class="iconfont icon-clock-outlined"></i>
-          <span>{dayjs(frontmatter.date).format('YYYY/MM/DD')}</span>
-        </span>
-        <span class="inline-flex items-center gap-1">
-          <i class="iconfont icon-category"></i>
-          <span>{frontmatter.categories}</span>
-        </span>
+<Home title={post.title} ogType="article" ogDescription={frontmatter.ogDescription || post.description} ogImage={frontmatter.ogImage || post.cover}>
+  <div class="reader">
+    <article data-pagefind-body>
+      <a href="/article" class="text-link">← 文章归档</a>
+      <div class="byline"><time>{post.date}</time><span>{post.topic}</span><span>阅读约 {post.minutes} 分钟</span></div>
+      <div id="markdown-body" class="markdown-body">
+        {!headings.some(heading => heading.depth === 1) && <h1>{post.title}</h1>}
+        <slot />
       </div>
-      <slot />
-    </div>
-    <Giscus />
-    <div class="mt-8">
-      <ListRelatedPosts posts={relatedPosts} />
-    </div>
-    <div slot="catalogue"><TOC headings={headings} frontmatter={frontmatter} /></div>
-  </Home>
-</BaseLayout>
+    </article>
+    {sections.length > 0 && <aside>
+      <h2>文章目录</h2>
+      {sections.map(heading => <a class:list={{nested:heading.depth === 3}} href={`#${heading.slug}`}>{heading.text}</a>)}
+    </aside>}
+  </div>
+  <Giscus />
+  <section class="mt-12" data-pagefind-ignore>
+    <div class="section-head"><h2>相关阅读</h2></div>
+    <Recent posts={related} />
+  </section>
+</Home>
+<style>
+  .reader {display:grid;grid-template-columns:minmax(0,820px) minmax(0,1fr);gap:6%}
+  .markdown-body :global(h1) {font-size:clamp(26px,2.6vw,38px);line-height:1.5;font-weight:700;margin-bottom:26px;overflow-wrap:anywhere}
+  .byline {display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:24px 0 12px}
+  .markdown-body {font:inherit;line-height:1.95}
+  .markdown-body :global(h2:empty){display:none}
+  .markdown-body :global(p){text-indent:0}
+  .markdown-body :global(h2),.markdown-body :global(h3){margin-top:1.6em}
+  aside {align-self:start;position:sticky;top:116px;max-height:calc(100vh - 156px);overflow:auto;border-left:1px solid var(--line);padding-left:20px;scrollbar-width:thin}
+  aside h2 {margin-bottom:12px;font-weight:700}
+  aside a {font-size:14px;color:var(--muted);display:block;padding:6px 0;overflow-wrap:anywhere}
+  aside a.nested {padding-left:14px;font-size:13px}
+  aside a:hover {color:var(--accent)}
+  @media(max-width:980px){.reader{display:block}aside{display:none}}
+</style>

@@ -1,156 +1,76 @@
 ---
-// Inspired by -> https://github.com/chrismwilliams/astro-theme-cactus/blob/main/src/components/Search.astro
-
-import '@pagefind/default-ui/css/ui.css'
+import Icon from './Icon.astro'
+import { getPosts } from '@/server/getters/posts'
+const posts = await getPosts()
 ---
-
-<site-search id="search" class="ms-auto">
-  <button
-    data-open-modal
-    aria-label="点击搜索"
-    class="data-open dark:hover:bg-lightGray hover:bg-crystalClear flex items-center justify-center rounded-md gap-1"
-  >
-    <span class="md:hidden text-xl"> <i class="iconfont icon-search"></i></span></button
-  >
-  <dialog
-    aria-label="search"
-    class="h-full max-h-full w-full max-w-full border border-zinc-400 bg-white dark:bg-[#232323] shadow backdrop:backdrop-blur sm:mx-auto sm:mb-auto sm:mt-16 sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md opacity-0"
-  >
-    <div class="dialog-frame flex flex-col gap-4 p-6 pt-12 sm:pt-6">
-      <button
-        data-close-modal
-        aria-label="关闭"
-        class="ms-auto cursor-pointer rounded-full bg-black text-white px-4 py-2 dark:bg-white dark:text-black"
-        >Close</button
-      >
-      {
-        import.meta.env.DEV ? (
-          <div class="mx-auto text-center dark:text-white">
-            <p>
-              Search is only available in production builds. <br />
-              Try building and previewing the site to test it out locally.
-            </p>
-          </div>
-        ) : (
-          <div class="search-container dark:text-white">
-            <div id="pagefind__search" />
-          </div>
-        )
-      }
-    </div>
-  </dialog>
-</site-search>
-
+<button id="open-search" aria-label="搜索文章"><Icon name="search" size={17} /><span>搜索文章</span><kbd>Ctrl K</kbd></button>
+<dialog id="search-box" aria-label="搜索文章">
+  <form method="dialog"><Icon name="search" /><input type="search" aria-label="关键词" placeholder="输入标题、标签或正文关键词" autofocus /><button aria-label="关闭搜索"><Icon name="close" /></button></form>
+  <div class="matches">
+    {posts.map(post => <a href={post.url} data-match={[post.title, post.topic, ...post.tags, post.description].join(' ').toLowerCase()}>{post.title}<small>{post.date}</small></a>)}
+    <p hidden>没找到相关文章，请换个关键词。</p>
+  </div>
+</dialog>
 <script>
-  // @ts-ignore
-  import { animate } from 'motion'
-  class SiteSearch extends HTMLElement {
-    constructor() {
-      super()
-      const openBtn = this.querySelector<HTMLButtonElement>('button[data-open-modal]')!
-      const closeBtn = this.querySelector<HTMLButtonElement>('button[data-close-modal]')!
-      const dialog = this.querySelector('dialog')!
-      const dialogFrame = this.querySelector('.dialog-frame')!
-
-      const onWindowClick = (event: MouseEvent) => {
-        // make sure the click is outside the of the dialog
-        if (
-          document.body.contains(event.target as Node) &&
-          !dialogFrame.contains(event.target as Node)
-        )
-          closeModal()
-      }
-
-      const openModal = (event?: MouseEvent) => {
-        dialog.showModal()
-
-        animate(
-          'dialog',
-          {
-            clipPath: [
-              'polygon(0 0, 100% 0, 100% -200%, -200% -200%)',
-              'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-            ],
-            opacity: [0, 1],
-          },
-          { duration: 0.2 }
-        )
-        document.body.classList.add('overflow-hidden')
-        this.querySelector('input')?.focus()
-        event?.stopPropagation()
-        window.addEventListener('click', onWindowClick)
-      }
-
-      const closeModal = () => {
-        dialog.close()
-        document.body.classList.remove('overflow-hidden')
-        window.removeEventListener('click', onWindowClick)
-      }
-
-      openBtn.addEventListener('click', openModal)
-      openBtn.disabled = false
-      closeBtn.addEventListener('click', closeModal)
-      document.addEventListener('astro:after-swap', closeModal)
-
-      // Listen for `/` keyboard shortcut
-      window.addEventListener('keydown', (e) => {
-        if (e.key === '/' && !dialog.open) {
-          openModal()
-          e.preventDefault()
-        }
-      })
-
-      document.addEventListener(
-        'astro:page-load',
-        () => {
-          if (import.meta.env.DEV) return
-          const onIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1))
-          onIdle(async () => {
-            // @ts-ignore
-            const { PagefindUI } = await import('@pagefind/default-ui')
-            new PagefindUI({
-              element: '#pagefind__search',
-              baseUrl: import.meta.env.BASE_URL,
-              bundlePath: import.meta.env.BASE_URL.replace(/\/$/, '') + '/pagefind/',
-              showImages: true,
-              excerptLength: 10,
-              debounceTimeoutMs: 500,
-              showEmptyFilters: true,
-            })
-          })
-        },
-        { once: true }
-      )
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      document.querySelector<HTMLButtonElement>('#open-search')?.click()
     }
-  }
-
-  customElements.define('site-search', SiteSearch)
+  })
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('#search-box')!
+    const input = dialog.querySelector('input')!
+    const links = [...dialog.querySelectorAll<HTMLAnchorElement>('a')]
+    const empty = dialog.querySelector('p')!
+    document.querySelector('#open-search')!.addEventListener('click', () => {
+      dialog.showModal()
+      input.select()
+    })
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || (event.target as Element).closest('a')) dialog.close()
+    })
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault()
+        links.find(link => !link.hidden)?.click()
+      }
+    })
+    async function search() {
+      const query = input.value.trim().toLowerCase()
+      for (const link of links) link.hidden = !link.dataset.match!.includes(query)
+      empty.hidden = links.some(link => !link.hidden)
+      const urls = new Set<string>()
+      if (query && import.meta.env.PROD) {
+        try {
+          const path = '/pagefind/pagefind.js'
+          const index = await import(/* @vite-ignore */ path)
+          const {results} = await index.search(query)
+          await Promise.all(results.map(async (hit: { data: () => Promise<{url: string}> }) => {
+            urls.add(decodeURI((await hit.data()).url).replace(/\/$/, ''))
+          }))
+        } catch {}
+      }
+      if (query !== input.value.trim().toLowerCase()) return
+      for (const link of links) {
+        link.hidden = !link.dataset.match!.includes(query) && !urls.has(decodeURI(link.pathname).replace(/\/$/, ''))
+      }
+      empty.hidden = links.some(link => !link.hidden)
+    }
+    input.addEventListener('input', search)
+  })
 </script>
-
-<style is:global lang="scss">
-  .dark {
-    --pagefind-ui-primary: #eeeeee;
-    --pagefind-ui-text: #eeeeee;
-    --pagefind-ui-background: rgba(68, 68, 68, 0.6);
-    --pagefind-ui-border: rgba(68, 68, 68, 0.6);
-    --pagefind-ui-tag: rgba(68, 68, 68, 0.6);
-  }
-  .pagefind-ui__result-image {
-    height: 100% !important;
-  }
-  .pagefind-ui__search-clear.svelte-e9gkc3 {
-    border-radius: 5px !important;
-    padding-left: 10px !important;
-  }
-  .data-open {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    span i {
-      font-size: 18px;
-    }
-  }
+<style>
+  #open-search {display:flex;align-items:center;gap:10px;padding:8px 10px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:13px}
+  kbd {margin-left:26px;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:11px}
+  dialog {width:min(580px,92vw);margin:12vh auto 0;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:0}
+  dialog::backdrop {background:#01060bb3;backdrop-filter:blur(5px)}
+  form {display:flex;align-items:center;padding:20px;gap:12px;border-bottom:1px solid var(--line)}
+  input {flex:1;min-width:0;background:transparent;outline:none}
+  .matches {max-height:56vh;overflow:auto;padding:8px}
+  a:not([hidden]),p {display:block;padding:12px;border-radius:6px;font-size:15px}
+  p[hidden]{display:none}
+  small {color:var(--muted);display:block;margin-top:4px}
+  a:hover,a:focus-visible {background:var(--wash)}
+  @media(max-width:1040px){#open-search {border:none;background:none;padding:6px}span,kbd{display:none}}
 </style>

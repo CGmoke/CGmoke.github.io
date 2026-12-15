@@ -1,34 +1,47 @@
 ---
-import ArticleList from './ArticleList.astro'
-import MobileArticleList from './MobileArticleList.astro'
-
-const codingPosts = await Astro.glob('../pages/coding/*.md')
-let blogPosts: { frontmatter: any }[] = []
-try {
-  blogPosts = await Astro.glob('../pages/blog/*.md')
-} catch {
-  blogPosts = []
-}
-let reship: { frontmatter: any }[] = []
-try {
-  reship = await Astro.glob('../pages/reship/*.md')
-} catch {
-  // reship 目录为空时不抛错
-  reship = []
-}
-
-const posts = [...codingPosts, ...blogPosts, ...reship]
-
-posts.sort((a, b) => {
-  //@ts-ignore
-  return new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
-})
+import Icon from './Icon.astro'
+import type { getPosts } from '@/server/getters/posts'
+interface Props { posts: Awaited<ReturnType<typeof getPosts>> }
+const {posts} = Astro.props
 ---
-
-<div class="desktop">
-  <ArticleList posts={posts} />
+<div class="posts">
+  {posts.map((post, index) => (
+    <article data-tags={JSON.stringify(post.tags)} data-keywords={[post.title,post.description,...post.tags,post.topic].join(' ').toLowerCase()}>
+      <a href={post.url}>
+        <div class="cover">
+          <img src={post.cover} alt="" loading={index < 3 ? 'eager' : 'lazy'} width="640" height="360" />
+          <span>{post.topic}</span>
+        </div>
+        <div class="summary">
+          <div class="meta"><Icon name="date" size={15} /><time datetime={post.date}>{post.date}</time><Icon name="clock" size={15} />{post.minutes} 分钟</div>
+          <h3>{post.title}</h3>
+          <p>{post.description}</p>
+        </div>
+      </a>
+    </article>
+  ))}
 </div>
-
-<div class="mobile">
-  <MobileArticleList posts={posts} />
-</div>
+<style>
+  .posts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  article {background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .2s,transform .2s}
+  article:hover,article:focus-within{border-color:var(--accent);transform:translateY(-3px)}
+  a {display:block;height:100%}
+  .cover {position:relative;aspect-ratio:2.05;overflow:hidden;background:#091721}
+  .cover img {height:100%;width:100%;object-fit:cover;transition:transform .35s}
+  article:hover img {transform:scale(1.04)}
+  .cover span {position:absolute;left:16px;top:15px;color:#60f2df;background:#071b23e8;border:1px solid #3fdac45c;padding:4px 10px;font-size:12px;border-radius:5px;letter-spacing:.04em}
+  .summary {padding:18px 20px 22px;min-width:0}
+  .meta {display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+  time {margin-right:10px;font-family:var(--mono)}
+  h3 {margin:10px 0;font-size:19px;line-height:1.55;font-weight:650;overflow-wrap:anywhere}
+  p {font-size:14px;line-height:1.85;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  :global(.list-view) .posts {grid-template-columns:1fr;gap:14px}
+  :global(.list-view) a {display:flex;align-items:center}
+  :global(.list-view) .cover {flex:0 0 26%;align-self:stretch;aspect-ratio:auto}
+  :global(.list-view) img {position:absolute;inset:0}
+  @media(max-width:950px){.posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+  @media(max-width:640px){
+    .posts{grid-template-columns:1fr}h3{font-size:18px}.summary{padding:16px}
+    :global(.list-view) .cover,:global(.list-view) p{display:none}
+  }
+</style>

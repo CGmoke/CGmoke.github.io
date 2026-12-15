@@ -71,7 +71,7 @@ export default {
   ] as RoadmapItem[],
   navs: [
     {
-      title: '主页',
+      title: '首页',
       url: '/',
       icon: '🏠'
     },
@@ -79,6 +79,10 @@ export default {
       title: '文章归档',
       url: '/article',
       icon: '📚'
+    },
+    {
+      title: '近期规划',
+      url: '/#roadmap',
     },
     {
       title: '订阅中心',

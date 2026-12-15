@@ -1,0 +1,63 @@
+---
+import config from '../config'
+import Icon from './Icon.astro'
+import github from '../images/github.svg'
+---
+<section class="hero" data-pagefind-ignore>
+  <div class="wrap stage">
+    <div class="intro">
+      <div class="eyebrow"><span></span>ROBOTICS &amp; AI</div>
+      <h1>{config.title}</h1>
+      <p>记录机器人开发、计算机视觉与具身智能的工程实践。</p>
+      <div class="actions">
+        <a class="action primary" href="#articles"><Icon name="book" size={18} />浏览文章</a>
+        <a class="action" href={config.linkedList[0].link} target="_blank" rel="noopener noreferrer"><img src={github.src} alt="" width="19" height="19" />GitHub<Icon name="external" size={16} /></a>
+      </div>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <svg viewBox="0 0 700 480" fill="none" stroke="currentColor" stroke-width=".85">
+        <g stroke-dasharray="4 6" opacity=".48">
+          <path d="M24 203H666M64 327H666M244 56V398M425 26V455M518 12V422"/>
+          <circle cx="425" cy="327" r="248"/><circle cx="425" cy="327" r="201"/>
+        </g>
+        <g opacity=".65">
+          <ellipse cx="450" cy="399" rx="145" ry="42"/>
+          <ellipse cx="450" cy="399" rx="167" ry="49" stroke-dasharray="6 8"/>
+          <ellipse cx="450" cy="399" rx="198" ry="58" opacity=".4"/>
+          <path d="M518 100l-57-57H365M245 202l-53-53H96M425 327l115-57h88"/>
+          <path d="M90 84h12m-6-6v12M631 203h12m-6-6v12M112 398h12m-6-6v12M320 305h12m-6-6v12"/>
+        </g>
+        <g fill="currentColor" stroke="none" font-family="monospace" font-size="12" letter-spacing="1">
+          <text x="365" y="34">J3 / ELBOW</text><text x="96" y="140">J5 / WRIST</text><text x="541" y="261">J2 / SHOULDER</text>
+          <circle cx="365" cy="43" r="2.5"/><circle cx="96" cy="149" r="2.5"/><circle cx="628" cy="270" r="2.5"/>
+        </g>
+      </svg>
+      <img src="/arm.webp" width="1400" height="960" fetchpriority="high" alt="" />
+    </div>
+  </div>
+</section>
+<style>
+  .hero {position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 45% 100% at 72% 58%,#13779d28,transparent),linear-gradient(110deg,var(--bg),#0e5a8f0d)}
+  .hero::before,.hero::after {content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#418caa20 1px,transparent 1px),linear-gradient(90deg,#418caa20 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(95deg,#0003,#0006 38%,black 75%,#0008)}
+  .hero::after {inset:50% -20% -60%;transform:perspective(280px) rotateX(61deg);mask-image:linear-gradient(transparent,black 52%,transparent 80%);background-size:49px 49px}
+  .stage {min-height:clamp(400px,35vw,490px);display:flex;align-items:center;position:relative}
+  .intro {position:relative;z-index:1;padding-block:52px}
+  .eyebrow {display:flex;align-items:center;gap:12px;color:var(--accent);font:600 14px var(--mono);letter-spacing:.16em}
+  .eyebrow span {width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+  h1 {font-weight:800;font-size:clamp(50px,5.2vw,76px);line-height:1.24;margin:20px 0 18px;letter-spacing:.035em}
+  h1::after {content:'';display:inline-block;width:.53em;height:.085em;margin-left:.13em;background:var(--accent);box-shadow:0 0 22px #44e6cc40}
+  p {font-size:clamp(16px,1.3vw,19px);color:var(--muted);line-height:1.85;letter-spacing:.02em}
+  .actions {margin-top:34px}
+  .action:not(.primary){border-color:#7b98ad66;background:var(--panel)}
+  .action img {filter:brightness(0)}
+  :global(.dark) .action img {filter:brightness(0) invert(1)}
+  .drawing {position:absolute;width:59%;right:-3%;top:50%;transform:translateY(-49%);color:var(--accent)}
+  .drawing svg {position:absolute;inset:0;width:100%;opacity:.73}
+  .drawing img {position:relative;width:100%;filter:hue-rotate(-10deg) brightness(.46)}
+  :global(.dark) .drawing img {filter:hue-rotate(-10deg)}
+  @media(max-width:1000px){p{max-width:24em}.drawing{right:-6%}}
+  @media(max-width:760px){
+    .stage{display:block}.intro{padding:40px 0 0}.eyebrow{font-size:12px}h1{font-size:clamp(40px,10vw,58px);margin:14px 0}p{font-size:15px;max-width:90%}
+    .actions{margin-top:22px}.drawing{position:relative;top:auto;right:auto;transform:none;width:min(110%,480px);margin:8px auto 0;left:-5%}
+  }
+</style>

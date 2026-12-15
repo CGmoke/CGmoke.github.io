@@ -1,18 +1,15 @@
 <script is:inline>
   (function() {
     function getTheme() {
-      const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme')
-      if (storedTheme) return storedTheme
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark' }
+      catch { return 'dark' }
     }
 
     function setTheme(newTheme) {
       const html = document.documentElement
       const isDark = newTheme === 'dark'
       html.classList.toggle('dark', isDark)
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('theme', newTheme)
-      }
+      try { localStorage.setItem('theme', newTheme) } catch {}
     }
 
     window.__setTheme = setTheme

@@ -1,29 +1,27 @@
 ---
 import '@/style/app'
 import ProviderTheme from '@/components/ProviderTheme'
-import FixedText from '@/components/FixedText'
-import StarryBackground from '@/components/StarryBackground'
 import { ViewTransitions } from 'astro:transitions'
 ---
 
 <html lang="zh-CN" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="沧歌的博客 —— 记录学习、生活与思考的个人博客" />
+    <meta name="description" content={Astro.props.ogDescription || '沧歌的博客，记录机器人开发、计算机视觉与具身智能的工程实践。'} />
+    <link rel="alternate" type="application/rss+xml" title="沧歌的博客" href="/rss.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#dedede" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
-    <link rel="preconnect" href="https://at.alicdn.com" crossorigin />
     <title>{Astro.props.title}</title>
     <meta property="og:site_name" content={"沧歌的博客"} />
     <meta property="og:title" content={Astro.props.title} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta
       property="og:image"
-      content={Astro.props.ogImage || new URL('/ogImage.jpg', Astro.site)}
+      content={new URL(Astro.props.ogImage || '/cover/ogImage.jpg', Astro.site)}
     />
     <meta
       property="og:description"
@@ -34,12 +32,8 @@ import { ViewTransitions } from 'astro:transitions'
     <ViewTransitions />
   </head>
 
-  <body
-    class="bg-snowfallWhite text-stone-950 dark:bg-[#0a0a0f] dark:text-snowfallWhite w-full h-full transition-colors duration-500"
-  >
-    <StarryBackground />
+  <body>
     <slot />
-    <FixedText />
     <button id="back-to-top" aria-label="返回顶部" class="back-to-top" type="button">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M18 15l-6-6-6 6" />
@@ -63,7 +57,7 @@ import { ViewTransitions } from 'astro:transitions'
     color: #fff;
     border: none;
     cursor: pointer;
-    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    background: #087e80;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
     opacity: 0;
     visibility: hidden;
@@ -103,6 +97,7 @@ import { ViewTransitions } from 'astro:transitions'
     })
 
     window.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('astro:before-swap', () => window.removeEventListener('scroll', onScroll), { once: true })
     onScroll()
   })
 </script>
