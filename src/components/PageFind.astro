@@ -7,7 +7,7 @@ const posts = await getPosts()
 <dialog id="search-box" aria-label="搜索文章">
   <form method="dialog"><Icon name="search" /><input type="search" aria-label="关键词" placeholder="输入标题、标签或正文关键词" autofocus /><button aria-label="关闭搜索"><Icon name="close" /></button></form>
   <div class="matches">
-    {posts.map(post => <a href={post.url} data-match={[post.title, post.topic, ...post.tags, post.description].join(' ').toLowerCase()}>{post.title}<small>{post.date}</small></a>)}
+    {posts.map(post => <a href={post.url} data-astro-reload data-match={[post.title, post.topic, ...post.tags, post.description].join(' ').toLowerCase()}>{post.title}<small>{post.date}</small></a>)}
     <p hidden>没找到相关文章，请换个关键词。</p>
   </div>
 </dialog>

@@ -7,7 +7,7 @@ const {posts} = Astro.props
 <div class="posts">
   {posts.map((post, index) => (
     <article data-tags={JSON.stringify(post.tags)} data-keywords={[post.title,post.description,...post.tags,post.topic].join(' ').toLowerCase()}>
-      <a href={post.url}>
+      <a href={post.url} data-astro-reload>
         <div class="cover">
           <img src={post.cover} alt="" loading={index < 3 ? 'eager' : 'lazy'} width="640" height="360" />
           <span>{post.topic}</span>

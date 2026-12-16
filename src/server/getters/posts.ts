@@ -10,6 +10,7 @@ interface Article {
 }
 
 const first = (value?: string[] | string) => Array.isArray(value) ? value[0] : value
+const directoryUrl = (url: string) => url.endsWith('/') ? url : `${url}/`
 
 function topic(tags: string[]) {
   const keywords = tags.join(' ')
@@ -24,7 +25,7 @@ export async function getPosts() {
   return articles.map(({frontmatter, url}) => {
     const tags = frontmatter.tags ?? []
     return {
-      url: url!, title: frontmatter.title, tags, topic: topic(tags),
+      url: directoryUrl(url!), title: frontmatter.title, tags, topic: topic(tags),
       date: new Date(frontmatter.date).toISOString().slice(0,10),
       cover: first(frontmatter.image) || '/cover/ogImage.jpg',
       description: first(frontmatter.description) ?? '',
